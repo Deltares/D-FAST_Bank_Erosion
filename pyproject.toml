@@ -3,7 +3,7 @@ name = "d-fast-bank-erosion"
 version = "3.1.0"
 description = "A tool to perform a bank erosion analysis based on a number of D-Flow FM simulations."
 readme = "README.md"
-requires-python = ">=3.11.0,<3.15"
+requires-python = ">=3.11.5,<3.15"
 authors = [
     { name = "Stichting Deltares", email = "delft3d.support@deltares.nl" },
 ]
