@@ -40,10 +40,12 @@ jobs:
       - name: Audit dependencies with pip-audit
         # pip-audit checks the pinned packages of the locked environment against the
         # PyPI/OSV advisory DB. It is run via pipx so it is never added to the project's
-        # own dependency graph. The job fails only when a real vulnerability is reported
-        # (pip-audit exits non-zero).
+        # own dependency graph. The freeze already pins the whole environment, so
+        # --no-deps --disable-pip audits those pins directly instead of re-resolving them in
+        # pip-audit's own venv (which would build fiona from source and need GDAL). The job
+        # fails only when a real vulnerability is reported (pip-audit exits non-zero).
         run: |
           poetry run python -m pip freeze --exclude-editable \
             | grep -E '^[A-Za-z0-9_.-]+==' > "${RUNNER_TEMP}/pip-audit-reqs.txt"
           echo "Auditing $(wc -l < "${RUNNER_TEMP}/pip-audit-reqs.txt") pinned packages against the advisory DB"
-          pipx run pip-audit --requirement "${RUNNER_TEMP}/pip-audit-reqs.txt" --desc
+          pipx run pip-audit --requirement "${RUNNER_TEMP}/pip-audit-reqs.txt" \n            --no-deps --disable-pip --desc
