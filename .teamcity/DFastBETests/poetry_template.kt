@@ -18,6 +18,10 @@ object PoetryTemplate : Template({
         // that ships the exact %python.version%. Update this tag together with python.version, since each
         // release carries only the newest patch of every minor (release 20250521 ships CPython 3.11.12).
         param("PYTHON_RELEASE", "20250521")
+        // SHA256 of the install_only archive, from the asset's published ".sha256" sidecar. The archive is
+        // extracted and executed, so it is verified before use. Update together with PYTHON_RELEASE /
+        // python.version (download "<asset>.tar.gz.sha256" from the release to get the new value).
+        param("PYTHON_SHA256", "a4348fb3005065c58baabcbdbe057c5f57b286342eb040039eb3f9e9159f6e0c")
         param("POETRY_HOME", "C:\\poetry-temp")
         param("POETRY_EXE", "C:\\poetry-temp\\poetry\\bin\\poetry.exe")
     }
@@ -35,6 +39,9 @@ object PoetryTemplate : Template({
                 rem reproducible and independent of whatever Python an agent happens to have.
                 if not exist %PYTHON_HOME% mkdir %PYTHON_HOME%
                 curl -fsSL --retry 3 --retry-delay 5 https://github.com/astral-sh/python-build-standalone/releases/download/%PYTHON_RELEASE%/cpython-%python.version%+%PYTHON_RELEASE%-x86_64-pc-windows-msvc-install_only.tar.gz -o %PYTHON_HOME%\python.tar.gz
+                rem Verify the archive against the published SHA256 before extracting/executing it.
+                certutil -hashfile %PYTHON_HOME%\python.tar.gz SHA256 | findstr /i "%PYTHON_SHA256%" >nul || (echo SHA256 verification FAILED & exit /b 1)
+                echo SHA256 verified
                 tar -xzf %PYTHON_HOME%\python.tar.gz -C %PYTHON_HOME%
                 del %PYTHON_HOME%\python.tar.gz
                 %PYTHON_EXE% --version
