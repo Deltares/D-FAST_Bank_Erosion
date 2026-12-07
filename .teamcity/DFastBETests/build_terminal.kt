@@ -28,7 +28,7 @@ object BuildTerminal : BuildType({
                 %POETRY_EXE% run .\BuildScripts\BuildDfastbe.bat
             """.trimIndent()
         }
-        stepsOrder = arrayListOf("install_poetry", "create_poetry_environment", "Install_dependencies_via_poetry", "build_D_FAST_BE", "cleanup_poetry_environment")
+        stepsOrder = arrayListOf("install_python", "install_poetry", "create_poetry_environment", "Install_dependencies_via_poetry", "build_D_FAST_BE", "cleanup_poetry_environment")
     }
 
     failureConditions {
