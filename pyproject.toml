@@ -67,7 +67,7 @@ binary = [
     # is also a transitive of netcdf4/pyogrio/pyproj/requests, so the runtime gets
     # it regardless — this constraint exists only to fix the version that ships in
     # the binary distribution.
-    "certifi==2026.10.18",
+    "certifi==2026.11.20",
 ]
 
 [tool.poetry]

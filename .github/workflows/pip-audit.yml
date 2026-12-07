@@ -21,11 +21,11 @@ concurrency:
 jobs:
   pip-audit:
     # poetry.lock can resolve different package versions per python version, so every python version of the test
-    # matrix in testing.yml is audited.
+    # matrix in testing.yml (plus 3.14, allowed by requires-python) is audited.
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
