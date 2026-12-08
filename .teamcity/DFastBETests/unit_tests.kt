@@ -49,7 +49,7 @@ object UnitTests : BuildType({
             param("sonarProjectKey", "%SonarProjectKey%")
             param("sonarServer", "41dee3f5-7fe2-478a-865e-d0b26dba20f1")
         }
-        stepsOrder = arrayListOf("install_poetry", "create_poetry_environment", "Install_dependencies_via_poetry", "Unit_test_and_code_coverage", "SonarCloud_analysis", "cleanup_poetry_environment")
+        stepsOrder = arrayListOf("install_python", "install_poetry", "create_poetry_environment", "Install_dependencies_via_poetry", "Unit_test_and_code_coverage", "SonarCloud_analysis", "cleanup_poetry_environment")
     }
 
     features {
