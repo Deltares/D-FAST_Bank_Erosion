@@ -17,7 +17,7 @@ dependencies = [
     # Pin to >=12.2.0 to satisfy multiple CVEs (CVE-2026-25990/40192/42308-42311) and the
     # earlier 11.2.x CWE-122 advisory in one constraint.
     "Pillow>=12.2.0",
-    "dfastio @ git+https://github.com/Deltares/D-FAST_Commons.git@0.1.0",
+    "dfastio @ git+https://github.com/Deltares/D-FAST_Commons.git@0.1.1",
     "pyside6>=6.10.1,<7.0.0",
 ]
 
