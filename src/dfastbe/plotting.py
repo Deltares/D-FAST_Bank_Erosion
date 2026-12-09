@@ -193,7 +193,7 @@ class BasePlot:
         clrcyc : List[Tuple[float, float, float]]
             List of colour tuplets.
         """
-        cmap = matplotlib.cm.get_cmap(cmap_name)
+        cmap = matplotlib.colormaps[cmap_name]
         clrs = [cmap(i / (n - 1)) for i in range(n)]
         return clrs
 
