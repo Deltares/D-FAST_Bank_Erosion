@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2573,10 +2573,10 @@
 <span class="normal">115</span>
 <span class="normal">116</span>
 <span class="normal">117</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Debugger</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to handle debugging and output of bank erosion calculations.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class to handle debugging and output of bank erosion calculations."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Debugger constructor.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Debugger constructor."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">crs</span> <span class="o">=</span> <span class="n">crs</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span> <span class="o">=</span> <span class="n">output_dir</span>
 
@@ -2589,31 +2589,31 @@
         <span class="n">single_parameters</span><span class="p">:</span> <span class="n">SingleParameters</span><span class="p">,</span>
         <span class="n">single_calculation</span><span class="p">:</span> <span class="n">SingleCalculation</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the last discharge level to a shapefile and CSV file.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Write the last discharge level to a shapefile and CSV file."""</span>
         <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">()</span>
         <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;chainage&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
-            <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
-            <span class="s2">&quot;iface_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
-            <span class="s2">&quot;iface_bank&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
-            <span class="s2">&quot;bank_height&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
-            <span class="s2">&quot;segment_length&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
-            <span class="s2">&quot;zw0&quot;</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_index</span><span class="p">],</span>
-            <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
-            <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
-            <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
-            <span class="s2">&quot;mu_slp&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
-            <span class="s2">&quot;bank_fairway_dist&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
-            <span class="s2">&quot;fairway_wave_reduction_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
-            <span class="s2">&quot;fairway_wave_disappear_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
-            <span class="s2">&quot;water_depth_fairway&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
-            <span class="s2">&quot;dike_height&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_distance&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_eq</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_volume&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_eq</span><span class="p">,</span>
+            <span class="s2">"chainage"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
+            <span class="s2">"x"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"y"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"iface_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
+            <span class="s2">"iface_bank"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
+            <span class="s2">"bank_height"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+            <span class="s2">"segment_length"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
+            <span class="s2">"zw0"</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_index</span><span class="p">],</span>
+            <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
+            <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
+            <span class="s2">"draught"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
+            <span class="s2">"mu_slp"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
+            <span class="s2">"bank_fairway_dist"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
+            <span class="s2">"fairway_wave_reduction_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
+            <span class="s2">"fairway_wave_disappear_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
+            <span class="s2">"water_depth_fairway"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
+            <span class="s2">"dike_height"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
+            <span class="s2">"erosion_distance"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_eq</span><span class="p">,</span>
+            <span class="s2">"erosion_volume"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_eq</span><span class="p">,</span>
         <span class="p">}</span>
 
-        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.EQ.B</span><span class="si">{</span><span class="n">bank_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.EQ.B</span><span class="si">{</span><span class="n">bank_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">bank_coords_geo</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">(</span><span class="n">as_geo_series</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_data</span><span class="p">(</span><span class="n">bank_coords_geo</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 
@@ -2627,47 +2627,47 @@
         <span class="n">single_parameters</span><span class="p">:</span> <span class="n">SingleParameters</span><span class="p">,</span>
         <span class="n">single_calculation</span><span class="p">:</span> <span class="n">SingleCalculation</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the middle levels to a shapefile and CSV file.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Write the middle levels to a shapefile and CSV file."""</span>
         <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">()</span>
         <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;chainage&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
-            <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
-            <span class="s2">&quot;iface_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
-            <span class="s2">&quot;iface_bank&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
-            <span class="s2">&quot;velocity&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">bank_velocity</span><span class="p">,</span>
-            <span class="s2">&quot;bank_height&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
-            <span class="s2">&quot;segment_length&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
-            <span class="s2">&quot;zw&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_level</span><span class="p">,</span>
-            <span class="s2">&quot;zw0&quot;</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_ind</span><span class="p">],</span>
-            <span class="s2">&quot;tauc&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">tauc</span><span class="p">,</span>
-            <span class="s2">&quot;num_ship&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_ship</span><span class="p">,</span>
-            <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
-            <span class="s2">&quot;num_waves_per_ship&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_waves_per_ship</span><span class="p">,</span>
-            <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
-            <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
-            <span class="s2">&quot;mu_slp&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
-            <span class="s2">&quot;mu_reed&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_reed</span><span class="p">,</span>
-            <span class="s2">&quot;dist_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
-            <span class="s2">&quot;fairway_wave_reduction_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
-            <span class="s2">&quot;fairway_wave_disappear_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
-            <span class="s2">&quot;water_depth_fairway&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
-            <span class="s2">&quot;chez&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">chezy</span><span class="p">,</span>
-            <span class="s2">&quot;dike_height&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_distance&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_tot</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_volume&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_tot</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_distance_shipping&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_shipping</span><span class="p">,</span>
-            <span class="s2">&quot;erosion_distance_flow&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_flow</span><span class="p">,</span>
+            <span class="s2">"chainage"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
+            <span class="s2">"x"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"y"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"iface_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
+            <span class="s2">"iface_bank"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
+            <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">bank_velocity</span><span class="p">,</span>
+            <span class="s2">"bank_height"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+            <span class="s2">"segment_length"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
+            <span class="s2">"zw"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_level</span><span class="p">,</span>
+            <span class="s2">"zw0"</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_ind</span><span class="p">],</span>
+            <span class="s2">"tauc"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">tauc</span><span class="p">,</span>
+            <span class="s2">"num_ship"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_ship</span><span class="p">,</span>
+            <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
+            <span class="s2">"num_waves_per_ship"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_waves_per_ship</span><span class="p">,</span>
+            <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
+            <span class="s2">"draught"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
+            <span class="s2">"mu_slp"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
+            <span class="s2">"mu_reed"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_reed</span><span class="p">,</span>
+            <span class="s2">"dist_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
+            <span class="s2">"fairway_wave_reduction_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
+            <span class="s2">"fairway_wave_disappear_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
+            <span class="s2">"water_depth_fairway"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
+            <span class="s2">"chez"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">chezy</span><span class="p">,</span>
+            <span class="s2">"dike_height"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
+            <span class="s2">"erosion_distance"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_tot</span><span class="p">,</span>
+            <span class="s2">"erosion_volume"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_tot</span><span class="p">,</span>
+            <span class="s2">"erosion_distance_shipping"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_shipping</span><span class="p">,</span>
+            <span class="s2">"erosion_distance_flow"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_flow</span><span class="p">,</span>
         <span class="p">}</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.Q</span><span class="si">{</span><span class="n">q_level</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.B</span><span class="si">{</span><span class="n">bank_ind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.Q</span><span class="si">{</span><span class="n">q_level</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.B</span><span class="si">{</span><span class="n">bank_ind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">bank_coords_geo</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">(</span><span class="n">as_geo_series</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_data</span><span class="p">(</span><span class="n">bank_coords_geo</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_write_data</span><span class="p">(</span><span class="n">coords</span><span class="p">:</span> <span class="n">GeoSeries</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the data to a shapefile and CSV file.&quot;&quot;&quot;</span>
-        <span class="n">csv_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.csv&quot;</span>
-        <span class="n">shp_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.shp&quot;</span>
+<span class="w">        </span><span class="sd">"""Write the data to a shapefile and CSV file."""</span>
+        <span class="n">csv_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.csv"</span>
+        <span class="n">shp_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.shp"</span>
         <span class="n">_write_shp</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">shp_path</span><span class="p">)</span>
         <span class="n">_write_csv</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">csv_path</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2704,7 +2704,7 @@
 <span class="normal">24</span>
 <span class="normal">25</span>
 <span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Debugger constructor.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Debugger constructor."""</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">crs</span> <span class="o">=</span> <span class="n">crs</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span> <span class="o">=</span> <span class="n">output_dir</span>
 </code></pre></div></td></tr></table></div>
@@ -2772,31 +2772,31 @@
     <span class="n">single_parameters</span><span class="p">:</span> <span class="n">SingleParameters</span><span class="p">,</span>
     <span class="n">single_calculation</span><span class="p">:</span> <span class="n">SingleCalculation</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the last discharge level to a shapefile and CSV file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Write the last discharge level to a shapefile and CSV file."""</span>
     <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">()</span>
     <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;chainage&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
-        <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-        <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
-        <span class="s2">&quot;iface_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
-        <span class="s2">&quot;iface_bank&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
-        <span class="s2">&quot;bank_height&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
-        <span class="s2">&quot;segment_length&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
-        <span class="s2">&quot;zw0&quot;</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_index</span><span class="p">],</span>
-        <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
-        <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
-        <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
-        <span class="s2">&quot;mu_slp&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
-        <span class="s2">&quot;bank_fairway_dist&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
-        <span class="s2">&quot;fairway_wave_reduction_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
-        <span class="s2">&quot;fairway_wave_disappear_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
-        <span class="s2">&quot;water_depth_fairway&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
-        <span class="s2">&quot;dike_height&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_distance&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_eq</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_volume&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_eq</span><span class="p">,</span>
+        <span class="s2">"chainage"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
+        <span class="s2">"x"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"y"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"iface_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
+        <span class="s2">"iface_bank"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
+        <span class="s2">"bank_height"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+        <span class="s2">"segment_length"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
+        <span class="s2">"zw0"</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_index</span><span class="p">],</span>
+        <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
+        <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
+        <span class="s2">"draught"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
+        <span class="s2">"mu_slp"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
+        <span class="s2">"bank_fairway_dist"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
+        <span class="s2">"fairway_wave_reduction_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
+        <span class="s2">"fairway_wave_disappear_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
+        <span class="s2">"water_depth_fairway"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
+        <span class="s2">"dike_height"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
+        <span class="s2">"erosion_distance"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_eq</span><span class="p">,</span>
+        <span class="s2">"erosion_volume"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_eq</span><span class="p">,</span>
     <span class="p">}</span>
 
-    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.EQ.B</span><span class="si">{</span><span class="n">bank_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.EQ.B</span><span class="si">{</span><span class="n">bank_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">bank_coords_geo</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">(</span><span class="n">as_geo_series</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_write_data</span><span class="p">(</span><span class="n">bank_coords_geo</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2874,39 +2874,39 @@
     <span class="n">single_parameters</span><span class="p">:</span> <span class="n">SingleParameters</span><span class="p">,</span>
     <span class="n">single_calculation</span><span class="p">:</span> <span class="n">SingleCalculation</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the middle levels to a shapefile and CSV file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Write the middle levels to a shapefile and CSV file."""</span>
     <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">()</span>
     <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;chainage&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
-        <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-        <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
-        <span class="s2">&quot;iface_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
-        <span class="s2">&quot;iface_bank&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
-        <span class="s2">&quot;velocity&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">bank_velocity</span><span class="p">,</span>
-        <span class="s2">&quot;bank_height&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
-        <span class="s2">&quot;segment_length&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
-        <span class="s2">&quot;zw&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_level</span><span class="p">,</span>
-        <span class="s2">&quot;zw0&quot;</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_ind</span><span class="p">],</span>
-        <span class="s2">&quot;tauc&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">tauc</span><span class="p">,</span>
-        <span class="s2">&quot;num_ship&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_ship</span><span class="p">,</span>
-        <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
-        <span class="s2">&quot;num_waves_per_ship&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_waves_per_ship</span><span class="p">,</span>
-        <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
-        <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
-        <span class="s2">&quot;mu_slp&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
-        <span class="s2">&quot;mu_reed&quot;</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_reed</span><span class="p">,</span>
-        <span class="s2">&quot;dist_fw&quot;</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
-        <span class="s2">&quot;fairway_wave_reduction_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
-        <span class="s2">&quot;fairway_wave_disappear_distance&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
-        <span class="s2">&quot;water_depth_fairway&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
-        <span class="s2">&quot;chez&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">chezy</span><span class="p">,</span>
-        <span class="s2">&quot;dike_height&quot;</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_distance&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_tot</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_volume&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_tot</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_distance_shipping&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_shipping</span><span class="p">,</span>
-        <span class="s2">&quot;erosion_distance_flow&quot;</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_flow</span><span class="p">,</span>
+        <span class="s2">"chainage"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span>
+        <span class="s2">"x"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"y"</span><span class="p">:</span> <span class="n">bank_coords_mind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"iface_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_face_indices</span><span class="p">,</span>
+        <span class="s2">"iface_bank"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span><span class="p">,</span>
+        <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">bank_velocity</span><span class="p">,</span>
+        <span class="s2">"bank_height"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+        <span class="s2">"segment_length"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">segment_length</span><span class="p">,</span>
+        <span class="s2">"zw"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_level</span><span class="p">,</span>
+        <span class="s2">"zw0"</span><span class="p">:</span> <span class="n">fairway_data</span><span class="o">.</span><span class="n">fairway_initial_water_levels</span><span class="p">[</span><span class="n">bank_ind</span><span class="p">],</span>
+        <span class="s2">"tauc"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">tauc</span><span class="p">,</span>
+        <span class="s2">"num_ship"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_ship</span><span class="p">,</span>
+        <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_velocity</span><span class="p">,</span>
+        <span class="s2">"num_waves_per_ship"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">num_waves_per_ship</span><span class="p">,</span>
+        <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_type</span><span class="p">,</span>
+        <span class="s2">"draught"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">ship_draught</span><span class="p">,</span>
+        <span class="s2">"mu_slp"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_slope</span><span class="p">,</span>
+        <span class="s2">"mu_reed"</span><span class="p">:</span> <span class="n">single_parameters</span><span class="o">.</span><span class="n">mu_reed</span><span class="p">,</span>
+        <span class="s2">"dist_fw"</span><span class="p">:</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">fairway_distances</span><span class="p">,</span>
+        <span class="s2">"fairway_wave_reduction_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_0</span><span class="p">,</span>
+        <span class="s2">"fairway_wave_disappear_distance"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">wave_fairway_distance_1</span><span class="p">,</span>
+        <span class="s2">"water_depth_fairway"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">water_depth</span><span class="p">,</span>
+        <span class="s2">"chez"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">chezy</span><span class="p">,</span>
+        <span class="s2">"dike_height"</span><span class="p">:</span> <span class="n">erosion_inputs</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span>
+        <span class="s2">"erosion_distance"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_tot</span><span class="p">,</span>
+        <span class="s2">"erosion_volume"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_volume_tot</span><span class="p">,</span>
+        <span class="s2">"erosion_distance_shipping"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_shipping</span><span class="p">,</span>
+        <span class="s2">"erosion_distance_flow"</span><span class="p">:</span> <span class="n">single_calculation</span><span class="o">.</span><span class="n">erosion_distance_flow</span><span class="p">,</span>
     <span class="p">}</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.Q</span><span class="si">{</span><span class="n">q_level</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.B</span><span class="si">{</span><span class="n">bank_ind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span><span class="si">}</span><span class="s2">/debug.Q</span><span class="si">{</span><span class="n">q_level</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.B</span><span class="si">{</span><span class="n">bank_ind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">bank_coords_geo</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">get_mid_points</span><span class="p">(</span><span class="n">as_geo_series</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_write_data</span><span class="p">(</span><span class="n">bank_coords_geo</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2949,7 +2949,7 @@
 
 
 <span class="c1"># Load configuration file</span>
-<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 
 <span class="c1"># Initialize Erosion object</span>
 <span class="n">erosion</span> <span class="o">=</span> <span class="n">Erosion</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
@@ -3064,10 +3064,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

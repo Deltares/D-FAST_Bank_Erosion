@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2575,42 +2575,42 @@ This file is part of D-FAST Bank Erosion: https://github.com/Deltares/D-FAST_Ban
 <span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Runner</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;UK&quot;</span><span class="p">,</span>
-        <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;GUI&quot;</span><span class="p">,</span>
+        <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"UK"</span><span class="p">,</span>
+        <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"GUI"</span><span class="p">,</span>
         <span class="n">configfile</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the Runner class.</span>
+<span class="w">        </span><span class="sd">"""Initialize the Runner class.</span>
 
 <span class="sd">        Initializes the language file and starts the chosen run mode.</span>
 
 <span class="sd">        This function loads the appropriate language file and executes one of the</span>
-<span class="sd">        available modes: &#39;BANKLINES&#39;, &#39;BANKEROSION&#39;, or &#39;GUI&#39;. The default configuration</span>
+<span class="sd">        available modes: 'BANKLINES', 'BANKEROSION', or 'GUI'. The default configuration</span>
 <span class="sd">        file is `dfastbe.cfg`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            language (str, optional):</span>
-<span class="sd">                Display language code. Acceptable values are &#39;NL&#39; (Dutch) or &#39;UK&#39; (English).</span>
-<span class="sd">                Defaults to &#39;UK&#39;.</span>
+<span class="sd">                Display language code. Acceptable values are 'NL' (Dutch) or 'UK' (English).</span>
+<span class="sd">                Defaults to 'UK'.</span>
 <span class="sd">            run_mode (str, optional):</span>
 <span class="sd">                Mode in which the program should run. Available options:</span>
 
-<span class="sd">                - &#39;BANKLINES&#39;: Runs the bank lines processing.</span>
-<span class="sd">                - &#39;BANKEROSION&#39;: Runs the bank erosion processing.</span>
-<span class="sd">                - &#39;GUI&#39;: Launches the graphical user interface.</span>
-<span class="sd">                Defaults to &#39;GUI&#39;.</span>
+<span class="sd">                - 'BANKLINES': Runs the bank lines processing.</span>
+<span class="sd">                - 'BANKEROSION': Runs the bank erosion processing.</span>
+<span class="sd">                - 'GUI': Launches the graphical user interface.</span>
+<span class="sd">                Defaults to 'GUI'.</span>
 <span class="sd">            configfile (Path | None):</span>
 <span class="sd">                Path to the configuration file. Defaults to None.</span>
 
 
 <span class="sd">        Raises:</span>
 <span class="sd">            Exception: If an invalid `run_mode` is provided. The valid options are</span>
-<span class="sd">                &#39;BANKLINES&#39;, &#39;BANKEROSION&#39;, or &#39;GUI&#39;.</span>
+<span class="sd">                'BANKLINES', 'BANKEROSION', or 'GUI'.</span>
 
 <span class="sd">        Example:</span>
 <span class="sd">            Running the program with Dutch language and bank erosion mode:</span>
 
 <span class="sd">            ```python</span>
-<span class="sd">            run(language=&quot;NL&quot;, run_mode=&quot;BANKEROSION&quot;, configfile=&quot;custom_config.cfg&quot;)</span>
+<span class="sd">            run(language="NL", run_mode="BANKEROSION", configfile="custom_config.cfg")</span>
 <span class="sd">            ```</span>
 
 <span class="sd">            Running the program in default mode (GUI) with the English language:</span>
@@ -2618,43 +2618,43 @@ This file is part of D-FAST Bank Erosion: https://github.com/Deltares/D-FAST_Ban
 <span class="sd">            ```python</span>
 <span class="sd">            run()</span>
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">language</span> <span class="o">=</span> <span class="n">language</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_run_mode</span><span class="p">(</span><span class="n">run_mode</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span> <span class="o">=</span> <span class="n">LogData</span><span class="p">(</span><span class="n">LOG_DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;messages.</span><span class="si">{</span><span class="n">language</span><span class="si">}</span><span class="s2">.ini&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span> <span class="o">=</span> <span class="n">LogData</span><span class="p">(</span><span class="n">LOG_DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"messages.</span><span class="si">{</span><span class="n">language</span><span class="si">}</span><span class="s2">.ini"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">configfile</span> <span class="o">=</span> <span class="n">configfile</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_run_mode</span><span class="p">(</span><span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">run_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">AVAILABLE_RUN_MODES</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid run mode </span><span class="si">{</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read &#39;BANKLINES&#39;, &#39;BANKEROSION&#39; or &#39;GUI&#39;.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid run mode </span><span class="si">{</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read 'BANKLINES', 'BANKEROSION' or 'GUI'."</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">run_mode</span> <span class="o">=</span> <span class="n">run_mode</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">run_mode</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run analysis based on the specified run mode.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Run analysis based on the specified run mode."""</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;GUI&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"GUI"</span><span class="p">:</span>
             <span class="n">main</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configfile</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configfile</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;BANKLINES&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"BANKLINES"</span><span class="p">:</span>
                 <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
                 <span class="n">bank_lines</span><span class="o">.</span><span class="n">detect</span><span class="p">()</span>
                 <span class="n">bank_lines</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
                 <span class="n">bank_lines</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;BANKEROSION&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"BANKEROSION"</span><span class="p">:</span>
                 <span class="n">erosion</span> <span class="o">=</span> <span class="n">Erosion</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
                 <span class="n">erosion</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
                 <span class="n">erosion</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
                 <span class="n">erosion</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;end_bankerosion&quot;</span><span class="p">)</span>
-                <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- end analysis --&quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"end_bankerosion"</span><span class="p">)</span>
+                <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- end analysis --"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid run mode </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read &#39;BANKLINES&#39;, &#39;BANKEROSION&#39; or &#39;GUI&#39;.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid run mode </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read 'BANKLINES', 'BANKEROSION' or 'GUI'."</span>
                 <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -2675,7 +2675,7 @@ This file is part of D-FAST Bank Erosion: https://github.com/Deltares/D-FAST_Ban
 
 
 <h4 id="dfastbe.runner.Runner.__init__" class="doc doc-heading"><a href="#dfastbe.runner.Runner.__init__" class="toclink">
-            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;UK&#39;</span><span class="p">,</span> <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;GUI&#39;</span><span class="p">,</span> <span class="n">configfile</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'UK'</span><span class="p">,</span> <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'GUI'</span><span class="p">,</span> <span class="n">configfile</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span></code>
 
 </a><a href="#dfastbe.runner.Runner.__init__" class="headerlink" title="Permanent link">#</a></h4>
 
@@ -2786,7 +2786,7 @@ Defaults to 'GUI'.</li>
 <details class="example" open>
   <summary>Example</summary>
   <p>Running the program with Dutch language and bank erosion mode:</p>
-<div class="highlight"><pre><span></span><code><span class="n">run</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;NL&quot;</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">&quot;BANKEROSION&quot;</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">&quot;custom_config.cfg&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">run</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">"NL"</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">"BANKEROSION"</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">"custom_config.cfg"</span><span class="p">)</span>
 </code></pre></div>
 <p>Running the program in default mode (GUI) with the English language:</p>
 <div class="highlight"><pre><span></span><code><span class="n">run</span><span class="p">()</span>
@@ -2845,42 +2845,42 @@ Defaults to 'GUI'.</li>
 <span class="normal">90</span>
 <span class="normal">91</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
-    <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;UK&quot;</span><span class="p">,</span>
-    <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;GUI&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"UK"</span><span class="p">,</span>
+    <span class="n">run_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"GUI"</span><span class="p">,</span>
     <span class="n">configfile</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Initialize the Runner class.</span>
+<span class="w">    </span><span class="sd">"""Initialize the Runner class.</span>
 
 <span class="sd">    Initializes the language file and starts the chosen run mode.</span>
 
 <span class="sd">    This function loads the appropriate language file and executes one of the</span>
-<span class="sd">    available modes: &#39;BANKLINES&#39;, &#39;BANKEROSION&#39;, or &#39;GUI&#39;. The default configuration</span>
+<span class="sd">    available modes: 'BANKLINES', 'BANKEROSION', or 'GUI'. The default configuration</span>
 <span class="sd">    file is `dfastbe.cfg`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        language (str, optional):</span>
-<span class="sd">            Display language code. Acceptable values are &#39;NL&#39; (Dutch) or &#39;UK&#39; (English).</span>
-<span class="sd">            Defaults to &#39;UK&#39;.</span>
+<span class="sd">            Display language code. Acceptable values are 'NL' (Dutch) or 'UK' (English).</span>
+<span class="sd">            Defaults to 'UK'.</span>
 <span class="sd">        run_mode (str, optional):</span>
 <span class="sd">            Mode in which the program should run. Available options:</span>
 
-<span class="sd">            - &#39;BANKLINES&#39;: Runs the bank lines processing.</span>
-<span class="sd">            - &#39;BANKEROSION&#39;: Runs the bank erosion processing.</span>
-<span class="sd">            - &#39;GUI&#39;: Launches the graphical user interface.</span>
-<span class="sd">            Defaults to &#39;GUI&#39;.</span>
+<span class="sd">            - 'BANKLINES': Runs the bank lines processing.</span>
+<span class="sd">            - 'BANKEROSION': Runs the bank erosion processing.</span>
+<span class="sd">            - 'GUI': Launches the graphical user interface.</span>
+<span class="sd">            Defaults to 'GUI'.</span>
 <span class="sd">        configfile (Path | None):</span>
 <span class="sd">            Path to the configuration file. Defaults to None.</span>
 
 
 <span class="sd">    Raises:</span>
 <span class="sd">        Exception: If an invalid `run_mode` is provided. The valid options are</span>
-<span class="sd">            &#39;BANKLINES&#39;, &#39;BANKEROSION&#39;, or &#39;GUI&#39;.</span>
+<span class="sd">            'BANKLINES', 'BANKEROSION', or 'GUI'.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        Running the program with Dutch language and bank erosion mode:</span>
 
 <span class="sd">        ```python</span>
-<span class="sd">        run(language=&quot;NL&quot;, run_mode=&quot;BANKEROSION&quot;, configfile=&quot;custom_config.cfg&quot;)</span>
+<span class="sd">        run(language="NL", run_mode="BANKEROSION", configfile="custom_config.cfg")</span>
 <span class="sd">        ```</span>
 
 <span class="sd">        Running the program in default mode (GUI) with the English language:</span>
@@ -2888,10 +2888,10 @@ Defaults to 'GUI'.</li>
 <span class="sd">        ```python</span>
 <span class="sd">        run()</span>
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">language</span> <span class="o">=</span> <span class="n">language</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_run_mode</span><span class="p">(</span><span class="n">run_mode</span><span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span> <span class="o">=</span> <span class="n">LogData</span><span class="p">(</span><span class="n">LOG_DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;messages.</span><span class="si">{</span><span class="n">language</span><span class="si">}</span><span class="s2">.ini&quot;</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span> <span class="o">=</span> <span class="n">LogData</span><span class="p">(</span><span class="n">LOG_DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"messages.</span><span class="si">{</span><span class="n">language</span><span class="si">}</span><span class="s2">.ini"</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">configfile</span> <span class="o">=</span> <span class="n">configfile</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2938,28 +2938,28 @@ Defaults to 'GUI'.</li>
 <span class="normal">122</span>
 <span class="normal">123</span>
 <span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run analysis based on the specified run mode.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run analysis based on the specified run mode."""</span>
 
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;GUI&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"GUI"</span><span class="p">:</span>
         <span class="n">main</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configfile</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configfile</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;BANKLINES&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"BANKLINES"</span><span class="p">:</span>
             <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
             <span class="n">bank_lines</span><span class="o">.</span><span class="n">detect</span><span class="p">()</span>
             <span class="n">bank_lines</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
             <span class="n">bank_lines</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">&quot;BANKEROSION&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span> <span class="o">==</span> <span class="s2">"BANKEROSION"</span><span class="p">:</span>
             <span class="n">erosion</span> <span class="o">=</span> <span class="n">Erosion</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
             <span class="n">erosion</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
             <span class="n">erosion</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
             <span class="n">erosion</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;end_bankerosion&quot;</span><span class="p">)</span>
-            <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- end analysis --&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log_data</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"end_bankerosion"</span><span class="p">)</span>
+            <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- end analysis --"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid run mode </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read &#39;BANKLINES&#39;, &#39;BANKEROSION&#39; or &#39;GUI&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid run mode </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">run_mode</span><span class="si">}</span><span class="s2"> specified. Should read 'BANKLINES', 'BANKEROSION' or 'GUI'."</span>
             <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3004,14 +3004,14 @@ Defaults to 'GUI'.</li>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">Runner</span>
 
 <span class="c1"># Run in GUI mode with English language</span>
-<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;UK&quot;</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">&quot;GUI&quot;</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">"UK"</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">"GUI"</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 <span class="n">runner</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="c1"># Run bank line detection with Dutch language</span>
-<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;NL&quot;</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">&quot;BANKLINES&quot;</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">"NL"</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">"BANKLINES"</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 <span class="n">runner</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="c1"># Run bank erosion calculation with English language</span>
-<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;UK&quot;</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">&quot;BANKEROSION&quot;</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">runner</span> <span class="o">=</span> <span class="n">Runner</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">"UK"</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="s2">"BANKEROSION"</span><span class="p">,</span> <span class="n">configfile</span><span class="o">=</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 <span class="n">runner</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </code></pre></div>
 <p>For more details on the specific functions, refer to the API reference below.</p>
@@ -3110,10 +3110,10 @@ Defaults to 'GUI'.</li>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

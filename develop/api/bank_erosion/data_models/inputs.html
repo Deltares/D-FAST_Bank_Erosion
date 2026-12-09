@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2637,7 +2637,7 @@
 <span class="normal">531</span>
 <span class="normal">532</span>
 <span class="normal">533</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">BankLinesResultsError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom exception for BankLine results errors.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Custom exception for BankLine results errors."""</span>
 
     <span class="k">pass</span>
 </code></pre></div></td></tr></table></div>
@@ -2780,72 +2780,72 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bank_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_bank_line_dir</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">&quot;erosion&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">"erosion"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">debug</span>
         <span class="c1"># set plotting flags</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">plot_flags</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_plotting_flags</span><span class="p">(</span><span class="n">config_file</span><span class="o">.</span><span class="n">root_dir</span><span class="p">)</span>
         <span class="c1"># get filter settings for bank levels and flow velocities along banks</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">zb_dx</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_float</span><span class="p">(</span>
-            <span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;BedFilterDist&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span>
+            <span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"BedFilterDist"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">vel_dx</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_float</span><span class="p">(</span>
-            <span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;VelFilterDist&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span>
+            <span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"VelFilterDist"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;get_levels&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">num_discharge_levels</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;NLevel&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">output_intervals</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_float</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;OutputInterval&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"get_levels"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_discharge_levels</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"NLevel"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_intervals</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_float</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"OutputInterval"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bank_lines</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">read_bank_lines</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bank_dir</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">river_axis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_river_axis</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">erosion_time</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;TErosion&quot;</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">erosion_time</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"TErosion"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ErosionSimulationData</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Simulation Data.&quot;&quot;&quot;</span>
-        <span class="n">ref_level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;RefLevel&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="w">        </span><span class="sd">"""Simulation Data."""</span>
+        <span class="n">ref_level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"RefLevel"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
         <span class="c1"># read simulation data (get_sim_data)</span>
-        <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ref_level</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;read_simdata&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+        <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ref_level</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"read_simdata"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
         <span class="n">simulation_data</span> <span class="o">=</span> <span class="n">ErosionSimulationData</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">sim_file</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">simulation_data</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_bank_output_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="n">bank_output_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">&quot;General&quot;</span><span class="p">,</span> <span class="s2">&quot;BankDir&quot;</span><span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;bank_dir_out&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dir&quot;</span><span class="p">:</span> <span class="n">bank_output_dir</span><span class="p">})</span>
+        <span class="n">bank_output_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">"General"</span><span class="p">,</span> <span class="s2">"BankDir"</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"bank_dir_out"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"dir"</span><span class="p">:</span> <span class="n">bank_output_dir</span><span class="p">})</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">bank_output_dir</span><span class="p">):</span>
-            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;overwrite_dir&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dir&quot;</span><span class="p">:</span> <span class="n">bank_output_dir</span><span class="p">})</span>
+            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"overwrite_dir"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"dir"</span><span class="p">:</span> <span class="n">bank_output_dir</span><span class="p">})</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">bank_output_dir</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">bank_output_dir</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_bank_line_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-        <span class="n">bank_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">&quot;General&quot;</span><span class="p">,</span> <span class="s2">&quot;BankDir&quot;</span><span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;bank_dir_in&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dir&quot;</span><span class="p">:</span> <span class="n">bank_dir</span><span class="p">})</span>
+        <span class="n">bank_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">"General"</span><span class="p">,</span> <span class="s2">"BankDir"</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"bank_dir_in"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"dir"</span><span class="p">:</span> <span class="n">bank_dir</span><span class="p">})</span>
         <span class="n">bank_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">bank_dir</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">bank_dir</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;missing_dir&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dir&quot;</span><span class="p">:</span> <span class="n">bank_dir</span><span class="p">})</span>
+            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"missing_dir"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"dir"</span><span class="p">:</span> <span class="n">bank_dir</span><span class="p">})</span>
             <span class="k">raise</span> <span class="n">BankLinesResultsError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Required bank line directory:</span><span class="si">{</span><span class="n">bank_dir</span><span class="si">}</span><span class="s2"> does not exist. please use the banklines command to run the &quot;</span>
-                <span class="s2">&quot;bankline detection tool first it.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Required bank line directory:</span><span class="si">{</span><span class="n">bank_dir</span><span class="si">}</span><span class="s2"> does not exist. please use the banklines command to run the "</span>
+                <span class="s2">"bankline detection tool first it."</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">bank_dir</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_river_axis</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LineString</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the river axis from the analysis settings.&quot;&quot;&quot;</span>
-        <span class="n">river_axis_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;RiverAxis&quot;</span><span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;read_river_axis&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">river_axis_file</span><span class="p">})</span>
+<span class="w">        </span><span class="sd">"""Get the river axis from the analysis settings."""</span>
+        <span class="n">river_axis_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"RiverAxis"</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"read_river_axis"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">river_axis_file</span><span class="p">})</span>
         <span class="n">river_axis</span> <span class="o">=</span> <span class="n">XYCModel</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">river_axis_file</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">river_axis</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">process_river_axis_by_center_line</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LineGeometry</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process the river axis by the center line.</span>
+<span class="w">        </span><span class="sd">"""Process the river axis by the center line.</span>
 
 <span class="sd">        Intersect the river center line with the river axis to map the stations from the first to the latter</span>
 <span class="sd">        then clip the river axis by the first and last station of the centerline.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">river_axis</span> <span class="o">=</span> <span class="n">LineGeometry</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">river_axis</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
         <span class="n">river_axis_numpy</span> <span class="o">=</span> <span class="n">river_axis</span><span class="o">.</span><span class="n">as_array</span><span class="p">()</span>
         <span class="c1"># optional sorting --&gt; see 04_Waal_D3D example</span>
@@ -2856,10 +2856,10 @@
         <span class="n">dist2</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">river_axis_numpy</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">alpha</span> <span class="o">=</span> <span class="n">dist2</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">dist2</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">alpha</span> <span class="o">&gt;</span> <span class="mf">0.03</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The river axis needs sorting!!&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"The river axis needs sorting!!"</span><span class="p">)</span>
 
         <span class="c1"># map km to axis points, further using axis</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;chainage_to_axis&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"chainage_to_axis"</span><span class="p">)</span>
         <span class="n">river_center_line_arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">river_center_line</span><span class="o">.</span><span class="n">as_array</span><span class="p">()</span>
         <span class="n">river_axis_km</span> <span class="o">=</span> <span class="n">river_axis</span><span class="o">.</span><span class="n">intersect_with_line</span><span class="p">(</span><span class="n">river_center_line_arr</span><span class="p">)</span>
 
@@ -2879,7 +2879,7 @@
             <span class="n">river_axis_numpy</span> <span class="o">=</span> <span class="n">river_axis_numpy</span><span class="p">[</span><span class="n">i2</span> <span class="p">:</span> <span class="n">i1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
         <span class="n">river_axis</span> <span class="o">=</span> <span class="n">LineGeometry</span><span class="p">(</span><span class="n">river_axis_numpy</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
-        <span class="n">river_axis</span><span class="o">.</span><span class="n">add_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;stations&quot;</span><span class="p">:</span> <span class="n">river_axis_km</span><span class="p">})</span>
+        <span class="n">river_axis</span><span class="o">.</span><span class="n">add_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"stations"</span><span class="p">:</span> <span class="n">river_axis_km</span><span class="p">})</span>
         <span class="k">return</span> <span class="n">river_axis</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -2954,11 +2954,11 @@ then clip the river axis by the first and last station of the centerline.</p>
 <span class="normal">327</span>
 <span class="normal">328</span>
 <span class="normal">329</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_river_axis_by_center_line</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LineGeometry</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process the river axis by the center line.</span>
+<span class="w">    </span><span class="sd">"""Process the river axis by the center line.</span>
 
 <span class="sd">    Intersect the river center line with the river axis to map the stations from the first to the latter</span>
 <span class="sd">    then clip the river axis by the first and last station of the centerline.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">river_axis</span> <span class="o">=</span> <span class="n">LineGeometry</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">river_axis</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
     <span class="n">river_axis_numpy</span> <span class="o">=</span> <span class="n">river_axis</span><span class="o">.</span><span class="n">as_array</span><span class="p">()</span>
     <span class="c1"># optional sorting --&gt; see 04_Waal_D3D example</span>
@@ -2969,10 +2969,10 @@ then clip the river axis by the first and last station of the centerline.</p>
     <span class="n">dist2</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">river_axis_numpy</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">alpha</span> <span class="o">=</span> <span class="n">dist2</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">dist2</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">alpha</span> <span class="o">&gt;</span> <span class="mf">0.03</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The river axis needs sorting!!&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"The river axis needs sorting!!"</span><span class="p">)</span>
 
     <span class="c1"># map km to axis points, further using axis</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;chainage_to_axis&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"chainage_to_axis"</span><span class="p">)</span>
     <span class="n">river_center_line_arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">river_center_line</span><span class="o">.</span><span class="n">as_array</span><span class="p">()</span>
     <span class="n">river_axis_km</span> <span class="o">=</span> <span class="n">river_axis</span><span class="o">.</span><span class="n">intersect_with_line</span><span class="p">(</span><span class="n">river_center_line_arr</span><span class="p">)</span>
 
@@ -2992,7 +2992,7 @@ then clip the river axis by the first and last station of the centerline.</p>
         <span class="n">river_axis_numpy</span> <span class="o">=</span> <span class="n">river_axis_numpy</span><span class="p">[</span><span class="n">i2</span> <span class="p">:</span> <span class="n">i1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="n">river_axis</span> <span class="o">=</span> <span class="n">LineGeometry</span><span class="p">(</span><span class="n">river_axis_numpy</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
-    <span class="n">river_axis</span><span class="o">.</span><span class="n">add_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;stations&quot;</span><span class="p">:</span> <span class="n">river_axis_km</span><span class="p">})</span>
+    <span class="n">river_axis</span><span class="o">.</span><span class="n">add_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"stations"</span><span class="p">:</span> <span class="n">river_axis_km</span><span class="p">})</span>
     <span class="k">return</span> <span class="n">river_axis</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3026,13 +3026,13 @@ then clip the river axis by the first and last station of the centerline.</p>
 <span class="normal">255</span>
 <span class="normal">256</span>
 <span class="normal">257</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ErosionSimulationData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulation Data.&quot;&quot;&quot;</span>
-    <span class="n">ref_level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="s2">&quot;RefLevel&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="w">    </span><span class="sd">"""Simulation Data."""</span>
+    <span class="n">ref_level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_int</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="s2">"RefLevel"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="c1"># read simulation data (get_sim_data)</span>
-    <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">&quot;Erosion&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ref_level</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;read_simdata&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+    <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">"Erosion"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ref_level</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"read_simdata"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
     <span class="n">simulation_data</span> <span class="o">=</span> <span class="n">ErosionSimulationData</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">sim_file</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">simulation_data</span>
@@ -3265,7 +3265,7 @@ then clip the river axis by the first and last station of the centerline.</p>
 <span class="normal">221</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ErosionSimulationData</span><span class="p">(</span><span class="n">BaseSimulationData</span><span class="p">):</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_mesh_topology</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeshData</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Derive secondary topology arrays from the face-node connectivity of the mesh.</span>
+<span class="w">        </span><span class="sd">"""Derive secondary topology arrays from the face-node connectivity of the mesh.</span>
 
 <span class="sd">        This function computes the edge-node, edge-face, and face-edge connectivity arrays,</span>
 <span class="sd">        as well as the boundary edges of the mesh, based on the face-node connectivity provided</span>
@@ -3292,7 +3292,7 @@ then clip the river axis by the first and last station of the centerline.</p>
 <span class="sd">            - The function identifies unique edges by sorting and comparing node indices.</span>
 <span class="sd">            - Boundary edges are identified as edges that belong to only one face.</span>
 <span class="sd">            - The function assumes that the mesh is well-formed, with consistent face-node connectivity.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># get a sorted list of edge node connections (shared edges occur twice)</span>
         <span class="c1"># face_nr contains the face index to which the edge belongs</span>
@@ -3312,8 +3312,8 @@ then clip the river axis by the first and last station of the centerline.</p>
                 <span class="n">face_nr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">face_i</span>
                 <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="n">edge_node</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">i2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;stable&quot;</span><span class="p">)</span>
-        <span class="n">i1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[</span><span class="n">i2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;stable&quot;</span><span class="p">)</span>
+        <span class="n">i2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+        <span class="n">i1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[</span><span class="n">i2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
         <span class="n">i12</span> <span class="o">=</span> <span class="n">i2</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span>
         <span class="n">edge_node</span> <span class="o">=</span> <span class="n">edge_node</span><span class="p">[</span><span class="n">i12</span><span class="p">,</span> <span class="p">:]</span>
         <span class="n">face_nr</span> <span class="o">=</span> <span class="n">face_nr</span><span class="p">[</span><span class="n">i12</span><span class="p">]</span>
@@ -3380,7 +3380,7 @@ then clip the river axis by the first and last station of the centerline.</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply_masked_indexing</span><span class="p">(</span>
         <span class="n">x0</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Index one array by another transferring the mask.</span>
 
 <span class="sd">        Args:</span>
@@ -3392,13 +3392,13 @@ then clip the river axis by the first and last station of the centerline.</p>
 <span class="sd">        returns:</span>
 <span class="sd">            x1: np.ma.masked_array</span>
 <span class="sd">                An array with same shape as idx, with mask.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">idx_safe</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">idx_safe</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmask</span><span class="p">(</span><span class="n">idx</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmask</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="n">x0</span><span class="p">[</span><span class="n">idx_safe</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">x1</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_bank_velocity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">single_bank</span><span class="p">:</span> <span class="s2">&quot;SingleBank&quot;</span><span class="p">,</span> <span class="n">vel_dx</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_bank_velocity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">single_bank</span><span class="p">:</span> <span class="s2">"SingleBank"</span><span class="p">,</span> <span class="n">vel_dx</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.bank_erosion.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">moving_avg</span>
 
         <span class="n">bank_face_indices</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span>
@@ -3420,7 +3420,7 @@ then clip the river axis by the first and last station of the centerline.</p>
         <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.bank_erosion.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">moving_avg</span>
 
         <span class="n">bank_index</span> <span class="o">=</span> <span class="n">single_bank</span><span class="o">.</span><span class="n">bank_face_indices</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bed_elevation_location</span> <span class="o">==</span> <span class="s2">&quot;node&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bed_elevation_location</span> <span class="o">==</span> <span class="s2">"node"</span><span class="p">:</span>
             <span class="n">zb_nodes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bed_elevation_values</span>
             <span class="n">zb_all</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply_masked_indexing</span><span class="p">(</span><span class="n">zb_nodes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_node</span><span class="p">[</span><span class="n">bank_index</span><span class="p">,</span> <span class="p">:])</span>
             <span class="n">zb_bank</span> <span class="o">=</span> <span class="n">zb_all</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -3431,7 +3431,7 @@ then clip the river axis by the first and last station of the centerline.</p>
                     <span class="n">zb_dx</span><span class="p">,</span>
                 <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># don&#39;t know ... need to check neighbouring cells ...</span>
+            <span class="c1"># don't know ... need to check neighbouring cells ...</span>
             <span class="n">zb_bank</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">return</span> <span class="n">zb_bank</span>
@@ -3447,9 +3447,9 @@ then clip the river axis by the first and last station of the centerline.</p>
         <span class="n">chezy</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">*</span> <span class="n">chez_face</span> <span class="o">+</span> <span class="n">chez_face</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;water_depth&quot;</span><span class="p">:</span> <span class="n">water_depth_fairway</span><span class="p">,</span>
-            <span class="s2">&quot;water_level&quot;</span><span class="p">:</span> <span class="n">water_level</span><span class="p">,</span>
-            <span class="s2">&quot;chezy&quot;</span><span class="p">:</span> <span class="n">chezy</span><span class="p">,</span>
+            <span class="s2">"water_depth"</span><span class="p">:</span> <span class="n">water_depth_fairway</span><span class="p">,</span>
+            <span class="s2">"water_level"</span><span class="p">:</span> <span class="n">water_level</span><span class="p">,</span>
+            <span class="s2">"chezy"</span><span class="p">:</span> <span class="n">chezy</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="k">return</span> <span class="n">data</span>
 </code></pre></div></td></tr></table></div>
@@ -3581,7 +3581,7 @@ An array with same shape as idx, with mask.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">apply_masked_indexing</span><span class="p">(</span>
     <span class="n">x0</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Index one array by another transferring the mask.</span>
 
 <span class="sd">    Args:</span>
@@ -3593,7 +3593,7 @@ An array with same shape as idx, with mask.</p>
 <span class="sd">    returns:</span>
 <span class="sd">        x1: np.ma.masked_array</span>
 <span class="sd">            An array with same shape as idx, with mask.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">idx_safe</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">idx_safe</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmask</span><span class="p">(</span><span class="n">idx</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmask</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="n">x0</span><span class="p">[</span><span class="n">idx_safe</span><span class="p">])</span>
@@ -3798,7 +3798,7 @@ in the simulation data.</p>
 <span class="normal">142</span>
 <span class="normal">143</span>
 <span class="normal">144</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_mesh_topology</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeshData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Derive secondary topology arrays from the face-node connectivity of the mesh.</span>
+<span class="w">    </span><span class="sd">"""Derive secondary topology arrays from the face-node connectivity of the mesh.</span>
 
 <span class="sd">    This function computes the edge-node, edge-face, and face-edge connectivity arrays,</span>
 <span class="sd">    as well as the boundary edges of the mesh, based on the face-node connectivity provided</span>
@@ -3825,7 +3825,7 @@ in the simulation data.</p>
 <span class="sd">        - The function identifies unique edges by sorting and comparing node indices.</span>
 <span class="sd">        - Boundary edges are identified as edges that belong to only one face.</span>
 <span class="sd">        - The function assumes that the mesh is well-formed, with consistent face-node connectivity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># get a sorted list of edge node connections (shared edges occur twice)</span>
     <span class="c1"># face_nr contains the face index to which the edge belongs</span>
@@ -3845,8 +3845,8 @@ in the simulation data.</p>
             <span class="n">face_nr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">face_i</span>
             <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="n">edge_node</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">i2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;stable&quot;</span><span class="p">)</span>
-    <span class="n">i1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[</span><span class="n">i2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;stable&quot;</span><span class="p">)</span>
+    <span class="n">i2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+    <span class="n">i1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">edge_node</span><span class="p">[</span><span class="n">i2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
     <span class="n">i12</span> <span class="o">=</span> <span class="n">i2</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span>
     <span class="n">edge_node</span> <span class="o">=</span> <span class="n">edge_node</span><span class="p">[</span><span class="n">i12</span><span class="p">,</span> <span class="p">:]</span>
     <span class="n">face_nr</span> <span class="o">=</span> <span class="n">face_nr</span><span class="p">[</span><span class="n">i12</span><span class="p">]</span>
@@ -4289,7 +4289,7 @@ in the simulation data.</p>
 <span class="normal">526</span>
 <span class="normal">527</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ShipsParameters</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Data for ships going through the fairway for bank erosion simulation.</span>
+<span class="w">    </span><span class="sd">"""Data for ships going through the fairway for bank erosion simulation.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        config_file (ConfigFile):</span>
@@ -4308,7 +4308,7 @@ in the simulation data.</p>
 <span class="sd">            Slope values for each bank.</span>
 <span class="sd">        reed (List[np.ndarray]):</span>
 <span class="sd">            Reed values for each bank.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span>
     <span class="n">velocity</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
@@ -4325,8 +4325,8 @@ in the simulation data.</p>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_ship_data</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ShipsParameters&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get ship parameters from the configuration file.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ShipsParameters"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get ship parameters from the configuration file.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            num_stations_per_bank (List[int]):</span>
@@ -4336,7 +4336,7 @@ in the simulation data.</p>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ShipsParameters: An instance of ShipsParameters with parameters read from the config file.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">param_defs</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_get_initial_parameter_definitions</span><span class="p">()</span>
         <span class="n">param_resolved</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_get_parameters</span><span class="p">(</span>
@@ -4344,13 +4344,13 @@ in the simulation data.</p>
         <span class="p">)</span>
 
         <span class="n">param_dict</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;velocity&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;vship&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;number&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nship&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;num_waves&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nwave&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;draught&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;shiptype&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;slope&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;reed&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">],</span>
+            <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"vship"</span><span class="p">],</span>
+            <span class="s2">"number"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nship"</span><span class="p">],</span>
+            <span class="s2">"num_waves"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nwave"</span><span class="p">],</span>
+            <span class="s2">"draught"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"draught"</span><span class="p">],</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"shiptype"</span><span class="p">],</span>
+            <span class="s2">"slope"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span>
+            <span class="s2">"reed"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">],</span>
         <span class="p">}</span>
 
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">config_file</span><span class="p">,</span> <span class="o">**</span><span class="n">param_dict</span><span class="p">)</span>
@@ -4360,15 +4360,15 @@ in the simulation data.</p>
         <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">,</span>
         <span class="n">num_stations_per_bank</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
         <span class="n">param_defs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Parameters</span><span class="p">],</span>
-        <span class="n">level_i_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">level_i_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve a list of Parameters with values from the configuration file.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Resolve a list of Parameters with values from the configuration file."""</span>
         <span class="n">param_resolved</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">param_defs</span><span class="p">:</span>
-            <span class="n">param_resolved</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_parameter</span><span class="p">(</span>
-                <span class="s2">&quot;Erosion&quot;</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="si">}{</span><span class="n">level_i_str</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">param_resolved</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_parameter</span><span class="p">(</span>
+                <span class="s2">"Erosion"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="si">}{</span><span class="n">level_i_str</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                 <span class="n">num_stations_per_bank</span><span class="p">,</span>
                 <span class="n">default</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">default</span><span class="p">,</span>
                 <span class="n">valid</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">valid</span><span class="p">,</span>
@@ -4380,42 +4380,42 @@ in the simulation data.</p>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_initial_parameter_definitions</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Parameters</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get parameter definitions for discharge parameters.</span>
+<span class="w">        </span><span class="sd">"""Get parameter definitions for discharge parameters.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            List[namedtuple]: List of parameter definitions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;VShip&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;NShip&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;NWave&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Draught&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;ShipType&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Slope&quot;</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;slp&quot;</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Reed&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;rdd&quot;</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"VShip"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"NShip"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"NWave"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Draught"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"ShipType"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Slope"</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"slp"</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Reed"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"rdd"</span><span class="p">),</span>
         <span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_discharge_parameter_definitions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Parameters</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get parameter definitions for discharge parameters.</span>
+<span class="w">        </span><span class="sd">"""Get parameter definitions for discharge parameters.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            List[namedtuple]: List of parameter definitions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;VShip&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;NShip&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;NWave&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_waves</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Draught&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">draught</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;ShipType&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Slope&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;slp&quot;</span><span class="p">),</span>
-            <span class="n">Parameters</span><span class="p">(</span><span class="s2">&quot;Reed&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reed</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;rdd&quot;</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"VShip"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"NShip"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"NWave"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_waves</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Draught"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">draught</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"ShipType"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Slope"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"slp"</span><span class="p">),</span>
+            <span class="n">Parameters</span><span class="p">(</span><span class="s2">"Reed"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reed</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"rdd"</span><span class="p">),</span>
         <span class="p">]</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_ship_derived_parameters</span><span class="p">(</span>
         <span class="n">slope_values</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">reed_values</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate derived parameters from slope and reed values.</span>
+<span class="w">        </span><span class="sd">"""Calculate derived parameters from slope and reed values.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            slope_values (List[np.ndarray]): Slope values for each bank.</span>
@@ -4423,7 +4423,7 @@ in the simulation data.</p>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple[List[np.ndarray], List[np.ndarray]]: Calculated mu_slope and mu_reed values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">mu_slope</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">mu_reed</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -4446,7 +4446,7 @@ in the simulation data.</p>
         <span class="n">level_i</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">num_stations_per_bank</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SingleLevelParameters</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read Discharge level parameters.</span>
+<span class="w">        </span><span class="sd">"""Read Discharge level parameters.</span>
 
 <span class="sd">        Read all discharge-specific input arrays for level_i.</span>
 
@@ -4458,28 +4458,28 @@ in the simulation data.</p>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            SingleLevelParameters: The discharge level parameters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">param_defs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_discharge_parameter_definitions</span><span class="p">()</span>
         <span class="n">param_resolved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_parameters</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">,</span> <span class="n">param_defs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">level_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">,</span> <span class="n">param_defs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">level_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="n">mu_slope</span><span class="p">,</span> <span class="n">mu_reed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_ship_derived_parameters</span><span class="p">(</span>
-            <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">]</span>
+            <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">]</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">SingleLevelParameters</span><span class="o">.</span><span class="n">from_column_arrays</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">level_i</span><span class="p">,</span>
-                <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;vship&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;num_ship&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nship&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;num_waves_per_ship&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nwave&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;ship_draught&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;draught&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;shiptype&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;par_slope&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;par_reed&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;mu_slope&quot;</span><span class="p">:</span> <span class="n">mu_slope</span><span class="p">,</span>
-                <span class="s2">&quot;mu_reed&quot;</span><span class="p">:</span> <span class="n">mu_reed</span><span class="p">,</span>
+                <span class="s2">"id"</span><span class="p">:</span> <span class="n">level_i</span><span class="p">,</span>
+                <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"vship"</span><span class="p">],</span>
+                <span class="s2">"num_ship"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nship"</span><span class="p">],</span>
+                <span class="s2">"num_waves_per_ship"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nwave"</span><span class="p">],</span>
+                <span class="s2">"ship_draught"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"draught"</span><span class="p">],</span>
+                <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"shiptype"</span><span class="p">],</span>
+                <span class="s2">"par_slope"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span>
+                <span class="s2">"par_reed"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">],</span>
+                <span class="s2">"mu_slope"</span><span class="p">:</span> <span class="n">mu_slope</span><span class="p">,</span>
+                <span class="s2">"mu_reed"</span><span class="p">:</span> <span class="n">mu_reed</span><span class="p">,</span>
             <span class="p">},</span>
             <span class="n">SingleParameters</span><span class="p">,</span>
         <span class="p">)</span>
@@ -4621,8 +4621,8 @@ in the simulation data.</p>
 <span class="normal">398</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_ship_data</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ShipsParameters&quot;</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get ship parameters from the configuration file.</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ShipsParameters"</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get ship parameters from the configuration file.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        num_stations_per_bank (List[int]):</span>
@@ -4632,7 +4632,7 @@ in the simulation data.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ShipsParameters: An instance of ShipsParameters with parameters read from the config file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">param_defs</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_get_initial_parameter_definitions</span><span class="p">()</span>
     <span class="n">param_resolved</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_get_parameters</span><span class="p">(</span>
@@ -4640,13 +4640,13 @@ in the simulation data.</p>
     <span class="p">)</span>
 
     <span class="n">param_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;velocity&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;vship&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;number&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nship&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;num_waves&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nwave&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;draught&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;draught&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;shiptype&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;slope&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;reed&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">],</span>
+        <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"vship"</span><span class="p">],</span>
+        <span class="s2">"number"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nship"</span><span class="p">],</span>
+        <span class="s2">"num_waves"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nwave"</span><span class="p">],</span>
+        <span class="s2">"draught"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"draught"</span><span class="p">],</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"shiptype"</span><span class="p">],</span>
+        <span class="s2">"slope"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span>
+        <span class="s2">"reed"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">],</span>
     <span class="p">}</span>
 
     <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">config_file</span><span class="p">,</span> <span class="o">**</span><span class="n">param_dict</span><span class="p">)</span>
@@ -4788,7 +4788,7 @@ in the simulation data.</p>
     <span class="n">level_i</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">num_stations_per_bank</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SingleLevelParameters</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read Discharge level parameters.</span>
+<span class="w">    </span><span class="sd">"""Read Discharge level parameters.</span>
 
 <span class="sd">    Read all discharge-specific input arrays for level_i.</span>
 
@@ -4800,28 +4800,28 @@ in the simulation data.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        SingleLevelParameters: The discharge level parameters.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">param_defs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_discharge_parameter_definitions</span><span class="p">()</span>
     <span class="n">param_resolved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_parameters</span><span class="p">(</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">,</span> <span class="n">param_defs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">level_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="p">,</span> <span class="n">num_stations_per_bank</span><span class="p">,</span> <span class="n">param_defs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">level_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 
     <span class="n">mu_slope</span><span class="p">,</span> <span class="n">mu_reed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_ship_derived_parameters</span><span class="p">(</span>
-        <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">]</span>
+        <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">]</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">SingleLevelParameters</span><span class="o">.</span><span class="n">from_column_arrays</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">level_i</span><span class="p">,</span>
-            <span class="s2">&quot;ship_velocity&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;vship&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;num_ship&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nship&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;num_waves_per_ship&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;nwave&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;ship_draught&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;draught&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;ship_type&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;shiptype&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;par_slope&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;slope&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;par_reed&quot;</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">&quot;reed&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;mu_slope&quot;</span><span class="p">:</span> <span class="n">mu_slope</span><span class="p">,</span>
-            <span class="s2">&quot;mu_reed&quot;</span><span class="p">:</span> <span class="n">mu_reed</span><span class="p">,</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="n">level_i</span><span class="p">,</span>
+            <span class="s2">"ship_velocity"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"vship"</span><span class="p">],</span>
+            <span class="s2">"num_ship"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nship"</span><span class="p">],</span>
+            <span class="s2">"num_waves_per_ship"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"nwave"</span><span class="p">],</span>
+            <span class="s2">"ship_draught"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"draught"</span><span class="p">],</span>
+            <span class="s2">"ship_type"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"shiptype"</span><span class="p">],</span>
+            <span class="s2">"par_slope"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">],</span>
+            <span class="s2">"par_reed"</span><span class="p">:</span> <span class="n">param_resolved</span><span class="p">[</span><span class="s2">"reed"</span><span class="p">],</span>
+            <span class="s2">"mu_slope"</span><span class="p">:</span> <span class="n">mu_slope</span><span class="p">,</span>
+            <span class="s2">"mu_reed"</span><span class="p">:</span> <span class="n">mu_reed</span><span class="p">,</span>
         <span class="p">},</span>
         <span class="n">SingleParameters</span><span class="p">,</span>
     <span class="p">)</span>
@@ -4857,14 +4857,14 @@ in the simulation data.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
 
 <span class="c1"># Load configuration file</span>
-<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 
 <span class="c1"># Create river data object</span>
 <span class="n">river_data</span> <span class="o">=</span> <span class="n">ErosionRiverData</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
 
 <span class="c1"># Access river data properties</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;River center line: </span><span class="si">{</span><span class="n">river_data</span><span class="o">.</span><span class="n">river_center_line</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bank lines: </span><span class="si">{</span><span class="n">river_data</span><span class="o">.</span><span class="n">bank_lines</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"River center line: </span><span class="si">{</span><span class="n">river_data</span><span class="o">.</span><span class="n">river_center_line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bank lines: </span><span class="si">{</span><span class="n">river_data</span><span class="o">.</span><span class="n">bank_lines</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Get simulation data</span>
 <span class="n">simulation_data</span> <span class="o">=</span> <span class="n">river_data</span><span class="o">.</span><span class="n">simulation_data</span><span class="p">()</span>
@@ -4968,10 +4968,10 @@ in the simulation data.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

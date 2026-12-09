@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3254,7 +3254,7 @@
 <span class="normal">326</span>
 <span class="normal">327</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">BankData</span><span class="p">(</span><span class="n">BaseBank</span><span class="p">[</span><span class="n">SingleBank</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to hold bank-related data.</span>
+<span class="w">    </span><span class="sd">"""Class to hold bank-related data.</span>
 
 <span class="sd">    args:</span>
 <span class="sd">        is_right_bank (List[bool]):</span>
@@ -3275,7 +3275,7 @@
 <span class="sd">            The distance of each bank line point to the closest fairway point.</span>
 <span class="sd">        fairway_face_indices (List[np.ndarray]):</span>
 <span class="sd">            The face index of the closest fairway point for each bank line point.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">bank_lines</span><span class="p">:</span> <span class="n">GeoDataFrame</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">GeoDataFrame</span><span class="p">)</span>
     <span class="n">n_bank_lines</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
 
@@ -3283,15 +3283,15 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">from_column_arrays</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
         <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
-        <span class="n">bank_cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">&quot;SingleBank&quot;</span><span class="p">],</span>
+        <span class="n">bank_cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">"SingleBank"</span><span class="p">],</span>
         <span class="n">bank_lines</span><span class="p">:</span> <span class="n">GeoDataFrame</span><span class="p">,</span>
         <span class="n">n_bank_lines</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-        <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">)</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BankData&quot;</span><span class="p">:</span>
+        <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"BankData"</span><span class="p">:</span>
         <span class="c1"># Only include fields that belong to the bank-specific data</span>
-        <span class="n">base_fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">&quot;id&quot;</span><span class="p">}</span>
+        <span class="n">base_fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"id"</span><span class="p">}</span>
         <span class="n">base</span> <span class="o">=</span> <span class="n">BaseBank</span><span class="o">.</span><span class="n">from_column_arrays</span><span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">),</span> <span class="o">**</span><span class="n">base_fields</span><span class="p">},</span> <span class="n">bank_cls</span><span class="p">,</span> <span class="n">bank_order</span><span class="o">=</span><span class="n">bank_order</span>
+            <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="o">**</span><span class="n">base_fields</span><span class="p">},</span> <span class="n">bank_cls</span><span class="p">,</span> <span class="n">bank_order</span><span class="o">=</span><span class="n">bank_order</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
@@ -3304,27 +3304,27 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bank_line_coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the coordinates of the bank lines.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the coordinates of the bank lines."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">bank_line_coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">bank_line_coords</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_right_bank</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">bool</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the bank direction.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the bank direction."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">is_right_bank</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">is_right_bank</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bank_chainage_midpoints</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the chainage midpoints of the bank lines.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the chainage midpoints of the bank lines."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">num_stations_per_bank</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the number of stations per bank.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the number of stations per bank."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">length</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">height</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the bank height.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the bank height."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">height</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -3539,32 +3539,32 @@
         <span class="k">elif</span> <span class="n">bank_index</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bank_index must be 0 (left) or 1 (right)&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bank_index must be 0 (left) or 1 (right)"</span><span class="p">)</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_column_arrays</span><span class="p">(</span>
-        <span class="bp">cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">&quot;BaseBank[GenericType]&quot;</span><span class="p">],</span>
+        <span class="bp">cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">"BaseBank[GenericType]"</span><span class="p">],</span>
         <span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
         <span class="n">bank_cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="n">GenericType</span><span class="p">],</span>
-        <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">)</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseBank[GenericType]&quot;</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">bank_order</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">}:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bank_order must be a permutation of (&#39;left&#39;, &#39;right&#39;)&quot;</span><span class="p">)</span>
+        <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"BaseBank[GenericType]"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">bank_order</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bank_order must be a permutation of ('left', 'right')"</span><span class="p">)</span>
 
-        <span class="n">id_val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span>
+        <span class="n">id_val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
 
         <span class="c1"># Extract the first and second array for each parameter (excluding id)</span>
         <span class="n">first_args</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">second_args</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"id"</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected 2-column array for key &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39;, got shape </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected 2-column array for key '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">', got shape </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">split</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">bank_order</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
-            <span class="n">first_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;left&quot;</span><span class="p">]</span>
-            <span class="n">second_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">split</span><span class="p">[</span><span class="s2">&quot;right&quot;</span><span class="p">]</span>
+            <span class="n">first_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">split</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span>
+            <span class="n">second_args</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">split</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span>
 
         <span class="n">left</span> <span class="o">=</span> <span class="n">bank_cls</span><span class="p">(</span><span class="o">**</span><span class="n">first_args</span><span class="p">)</span>
         <span class="n">right</span> <span class="o">=</span> <span class="n">bank_cls</span><span class="p">(</span><span class="o">**</span><span class="n">second_args</span><span class="p">)</span>
@@ -3572,7 +3572,7 @@
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">id_val</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">right</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">GenericType</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Iterate over the banks.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Iterate over the banks."""</span>
         <span class="k">return</span> <span class="nb">iter</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="p">])</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -3607,7 +3607,7 @@
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">85</span>
 <span class="normal">86</span>
 <span class="normal">87</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">GenericType</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Iterate over the banks.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Iterate over the banks."""</span>
     <span class="k">return</span> <span class="nb">iter</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="p">])</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3743,12 +3743,12 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">accumulate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bank_side</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
         <span class="k">if</span> <span class="n">bank_side</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">bank_side</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">]</span>
+            <span class="n">bank_side</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bank_side</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">bank_side</span> <span class="o">=</span> <span class="p">[</span><span class="n">bank_side</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">side</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">bank_side</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bank_side must be &#39;left&#39;, &#39;right&#39;, or a list of these.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">side</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">bank_side</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bank_side must be 'left', 'right', or a list of these."</span><span class="p">)</span>
 
         <span class="n">total</span> <span class="o">=</span> <span class="p">[</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_accumulate_attribute_side</span><span class="p">(</span><span class="n">attribute_name</span><span class="p">,</span> <span class="n">side</span><span class="p">)</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">bank_side</span>
@@ -3760,7 +3760,7 @@
             <span class="n">bank</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">bank_side</span><span class="p">)</span>
             <span class="n">attr</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">bank</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">attr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">attribute_name</span><span class="si">}</span><span class="s2"> not found in </span><span class="si">{</span><span class="n">bank_side</span><span class="si">}</span><span class="s2"> bank of level with id=</span><span class="si">{</span><span class="n">level</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">attribute_name</span><span class="si">}</span><span class="s2"> not found in </span><span class="si">{</span><span class="n">bank_side</span><span class="si">}</span><span class="s2"> bank of level with id=</span><span class="si">{</span><span class="n">level</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">total</span> <span class="o">=</span> <span class="n">attr</span>
             <span class="k">else</span><span class="p">:</span>
@@ -3768,24 +3768,24 @@
         <span class="k">return</span> <span class="n">total</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_attr_both_sides_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the attributes of the levels for both left and right bank.&quot;&quot;&quot;</span>
-        <span class="n">sides</span> <span class="o">=</span> <span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">side</span><span class="p">)</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">]]</span>
+<span class="w">        </span><span class="sd">"""Get the attributes of the levels for both left and right bank."""</span>
+        <span class="n">sides</span> <span class="o">=</span> <span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">side</span><span class="p">)</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span>
         <span class="n">attr</span> <span class="o">=</span> <span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">sides</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">attr</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_attr_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the attributes of the levels for both left and right bank.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the attributes of the levels for both left and right bank."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_attr_both_sides_level</span><span class="p">(</span><span class="n">attribute_name</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">))]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_water_level_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">WaterLevelData</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">WaterLevelData</span><span class="p">(</span>
             <span class="n">hfw_max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hfw_max</span><span class="p">,</span>
-            <span class="n">water_level</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;water_level&quot;</span><span class="p">),</span>
-            <span class="n">ship_wave_max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;ship_wave_max&quot;</span><span class="p">),</span>
-            <span class="n">ship_wave_min</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;ship_wave_min&quot;</span><span class="p">),</span>
-            <span class="n">velocity</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;bank_velocity&quot;</span><span class="p">),</span>
-            <span class="n">chezy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;chezy&quot;</span><span class="p">),</span>
-            <span class="n">vol_per_discharge</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">&quot;volume_per_discharge&quot;</span><span class="p">),</span>
+            <span class="n">water_level</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"water_level"</span><span class="p">),</span>
+            <span class="n">ship_wave_max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"ship_wave_max"</span><span class="p">),</span>
+            <span class="n">ship_wave_min</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"ship_wave_min"</span><span class="p">),</span>
+            <span class="n">velocity</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"bank_velocity"</span><span class="p">),</span>
+            <span class="n">chezy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"chezy"</span><span class="p">),</span>
+            <span class="n">vol_per_discharge</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_attr_level</span><span class="p">(</span><span class="s2">"volume_per_discharge"</span><span class="p">),</span>
         <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -3820,7 +3820,7 @@
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">542</span>
 <span class="normal">543</span>
 <span class="normal">544</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_attr_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the attributes of the levels for both left and right bank.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get the attributes of the levels for both left and right bank."""</span>
     <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_attr_both_sides_level</span><span class="p">(</span><span class="n">attribute_name</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">))]</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4070,7 +4070,7 @@
 <span class="normal">157</span>
 <span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ErosionInputs</span><span class="p">(</span><span class="n">BaseBank</span><span class="p">[</span><span class="n">SingleErosion</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to hold erosion inputs.</span>
+<span class="w">    </span><span class="sd">"""Class to hold erosion inputs.</span>
 
 <span class="sd">    args:</span>
 <span class="sd">        shipping_data (Dict[str, np.ndarray]):</span>
@@ -4089,27 +4089,27 @@
 <span class="sd">            Critical bank shear stress values for different bank types.</span>
 <span class="sd">        taucls_str (Tuple[str]):</span>
 <span class="sd">            String representation for different bank types.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shipping_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
     <span class="n">bank_type</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([]))</span>
     <span class="n">taucls</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1e20</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">])</span>
     <span class="n">taucls_str</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">&quot;protected&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;vegetation&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;good clay&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;moderate/bad clay&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;sand&quot;</span><span class="p">,</span>
+        <span class="s2">"protected"</span><span class="p">,</span>
+        <span class="s2">"vegetation"</span><span class="p">,</span>
+        <span class="s2">"good clay"</span><span class="p">,</span>
+        <span class="s2">"moderate/bad clay"</span><span class="p">,</span>
+        <span class="s2">"sand"</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_column_arrays</span><span class="p">(</span>
-        <span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">bank_cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">&quot;SingleErosion&quot;</span><span class="p">],</span> <span class="n">shipping_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]],</span>
-        <span class="n">bank_type</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">)</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ErosionInputs&quot;</span><span class="p">:</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">bank_cls</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="s2">"SingleErosion"</span><span class="p">],</span> <span class="n">shipping_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]],</span>
+        <span class="n">bank_type</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">bank_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ErosionInputs"</span><span class="p">:</span>
         <span class="c1"># Only include fields that belong to the bank-specific data</span>
-        <span class="n">base_fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">&quot;id&quot;</span><span class="p">}</span>
+        <span class="n">base_fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"id"</span><span class="p">}</span>
         <span class="n">base</span> <span class="o">=</span> <span class="n">BaseBank</span><span class="o">.</span><span class="n">from_column_arrays</span><span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">),</span> <span class="o">**</span><span class="n">base_fields</span><span class="p">},</span> <span class="n">bank_cls</span><span class="p">,</span> <span class="n">bank_order</span><span class="o">=</span><span class="n">bank_order</span>
+            <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="o">**</span><span class="n">base_fields</span><span class="p">},</span> <span class="n">bank_cls</span><span class="p">,</span> <span class="n">bank_order</span><span class="o">=</span><span class="n">bank_order</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
@@ -4122,12 +4122,12 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bank_protection_level</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the bank protection level.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the bank protection level."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">bank_protection_level</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">tauc</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the critical bank shear stress values.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get the critical bank shear stress values."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">tauc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">tauc</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -4519,7 +4519,7 @@ can be set to empty arrays if not needed.</p>
 <span class="normal">424</span>
 <span class="normal">425</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ErosionResults</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to hold erosion results.</span>
+<span class="w">    </span><span class="sd">"""Class to hold erosion results.</span>
 
 <span class="sd">    args:</span>
 <span class="sd">        eq_erosion_dist (List[np.ndarray]):</span>
@@ -4584,7 +4584,7 @@ can be set to empty arrays if not needed.</p>
 <span class="sd">        ErosionResults(eq_erosion_dist=[array([0.1, 0.2])], total_erosion_dist=[array([0.3, 0.4])], flow_erosion_dist=[array([0.5, 0.6])], ship_erosion_dist=[array([0.7, 0.8])], eq_eroded_vol=[array([1.1, 1.2])], total_eroded_vol=[array([1.3, 1.4])], erosion_time=10, avg_erosion_rate=array([], dtype=float64), eq_eroded_vol_per_km=array([], dtype=float64), total_eroded_vol_per_km=array([], dtype=float64))</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">eq_erosion_dist</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
     <span class="n">total_erosion_dist</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
@@ -4725,7 +4725,7 @@ can be set to empty arrays if not needed.</p>
 <span class="normal">343</span>
 <span class="normal">344</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairwayData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to hold fairway-related data.</span>
+<span class="w">    </span><span class="sd">"""Class to hold fairway-related data.</span>
 
 <span class="sd">    args:</span>
 <span class="sd">        fairway_face_indices (np.ndarray):</span>
@@ -4734,7 +4734,7 @@ can be set to empty arrays if not needed.</p>
 <span class="sd">            The x, y coordinates of the intersection points of the fairway with the simulation mesh.</span>
 <span class="sd">        fairway_initial_water_levels (List[np.ndarray]):</span>
 <span class="sd">            Reference water level at the fairway</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">fairway_face_indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
     <span class="n">intersection_coords</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
     <span class="n">fairway_initial_water_levels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
@@ -4871,38 +4871,38 @@ can be set to empty arrays if not needed.</p>
     <span class="n">height</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([]))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Post-initialization to ensure bank_line_coords is a list of numpy arrays.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Post-initialization to ensure bank_line_coords is a list of numpy arrays."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">segment_length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_segment_length</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dx</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dy</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bank_chainage_midpoints</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_segment_length</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the length of each segment in the bank line.</span>
+<span class="w">        </span><span class="sd">"""Calculate the length of each segment in the bank line.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            List[np.ndarray]: Length of each segment in the bank line.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bank_line_coords</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_dx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the distance between each bank line point.</span>
+<span class="w">        </span><span class="sd">"""Calculate the distance between each bank line point.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            List[np.ndarray]: Distance to the closest fairway point for each bank line point.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bank_line_coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_dy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the distance between each bank line point.</span>
+<span class="w">        </span><span class="sd">"""Calculate the distance between each bank line point.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            List[np.ndarray]: Distance to the closest fairway point for each bank line point.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bank_line_coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_mid_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">as_geo_series</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">GeoSeries</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Band line midpoints.</span>
+<span class="w">        </span><span class="sd">"""Band line midpoints.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            as_geo_series (bool):</span>
@@ -4911,7 +4911,7 @@ can be set to empty arrays if not needed.</p>
 <span class="sd">                coordinate reference system.</span>
 <span class="sd">        Returns:</span>
 <span class="sd">            the midpoints of the bank line coordinates as a GeoSeries or numpy array.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bank_coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_line_coords</span>
         <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="p">(</span><span class="n">bank_coords</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">bank_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
 
@@ -4955,7 +4955,7 @@ can be set to empty arrays if not needed.</p>
 <span class="normal">206</span>
 <span class="normal">207</span>
 <span class="normal">208</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Post-initialization to ensure bank_line_coords is a list of numpy arrays.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Post-initialization to ensure bank_line_coords is a list of numpy arrays."""</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">segment_length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_segment_length</span><span class="p">()</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">dx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dx</span><span class="p">()</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">dy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dy</span><span class="p">()</span>
@@ -5048,7 +5048,7 @@ can be set to empty arrays if not needed.</p>
 <span class="normal">249</span>
 <span class="normal">250</span>
 <span class="normal">251</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_mid_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">as_geo_series</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">GeoSeries</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Band line midpoints.</span>
+<span class="w">    </span><span class="sd">"""Band line midpoints.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        as_geo_series (bool):</span>
@@ -5057,7 +5057,7 @@ can be set to empty arrays if not needed.</p>
 <span class="sd">            coordinate reference system.</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        the midpoints of the bank line coordinates as a GeoSeries or numpy array.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">bank_coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_line_coords</span>
     <span class="n">bank_coords_mind</span> <span class="o">=</span> <span class="p">(</span><span class="n">bank_coords</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">bank_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
 
@@ -5272,7 +5272,7 @@ can be set to empty arrays if not needed.</p>
 <span class="normal">181</span>
 <span class="normal">182</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">WaterLevelData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to hold water level data.</span>
+<span class="w">    </span><span class="sd">"""Class to hold water level data.</span>
 
 <span class="sd">    args:</span>
 <span class="sd">        hfw_max (float): Maximum water depth along the fairway.</span>
@@ -5284,7 +5284,7 @@ can be set to empty arrays if not needed.</p>
 <span class="sd">        chezy (List[List[np.ndarray]]): Chezy coefficient data.</span>
 <span class="sd">        vol_per_discharge (List[List[np.ndarray]]):</span>
 <span class="sd">            Eroded volume per discharge level for each bank line.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">hfw_max</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">water_level</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]</span>
     <span class="n">ship_wave_max</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]</span>
@@ -5346,7 +5346,7 @@ can be set to empty arrays if not needed.</p>
 
 
 <span class="c1"># Load configuration file</span>
-<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 
 <span class="c1"># Initialize Erosion object</span>
 <span class="n">erosion</span> <span class="o">=</span> <span class="n">Erosion</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
@@ -5355,9 +5355,9 @@ can be set to empty arrays if not needed.</p>
 <span class="n">bank_data</span> <span class="o">=</span> <span class="n">erosion</span><span class="o">.</span><span class="n">mesh_processor</span><span class="o">.</span><span class="n">get_bank_data</span><span class="p">(</span><span class="n">erosion</span><span class="o">.</span><span class="n">simulation_data</span><span class="o">.</span><span class="n">mesh_data</span><span class="p">)</span>
 
 <span class="c1"># Print bank data properties</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of bank lines: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">n_bank_lines</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Left bank is right bank: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">is_right</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Right bank is right bank: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">is_right</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of bank lines: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">n_bank_lines</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Left bank is right bank: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">is_right</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Right bank is right bank: </span><span class="si">{</span><span class="n">bank_data</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">is_right</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p>For more details on the specific classes and their properties, refer to the API reference below.</p>
 
@@ -5455,10 +5455,10 @@ can be set to empty arrays if not needed.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
