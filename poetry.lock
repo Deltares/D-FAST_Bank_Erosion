@@ -952,7 +952,7 @@ files = [
 
 [[package]]
 name = "deltares-hms-docs"
-version = "0.2.0"
+version = "0.2.4"
 description = "Documentation utility "
 optional = false
 python-versions = ">=3.11"
@@ -969,8 +969,8 @@ tqdm = ">=4.67.1,<5.0.0"
 [package.source]
 type = "git"
 url = "https://github.com/Deltares-research/doc_utils.git"
-reference = "0.2.0"
-resolved_reference = "354afe0af29ad98a4a2506da7483bc0c96d4ac16"
+reference = "0.2.4"
+resolved_reference = "d919973ec17892c1e2d64fd4e39520d589b935e5"
 
 [[package]]
 name = "deprecated"
@@ -5175,4 +5175,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11.5,<3.15"
-content-hash = "dc276c0526e7d247feac4ec72bc893abc243008e18050aea0a16594504fcd39c"
+content-hash = "1c7e4ccd32915a306863b4cb6773dc72d3f921f42687c79ce08e3b49d1c26a99"
