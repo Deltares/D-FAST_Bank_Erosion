@@ -4,8 +4,10 @@ from unittest.mock import MagicMock, patch
 
 import geopandas as gpd
 import matplotlib
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.font_manager import FontProperties
 from matplotlib.testing.compare import compare_images
 from shapely.geometry import LineString, MultiLineString, Polygon
 
@@ -14,6 +16,7 @@ from dfastbe.bank_lines.plotter import BankLinesPlotter
 from dfastbe.runner import Runner
 from dfastbe.io.config import ConfigFile, PlotProperties
 from dfastbe.io.data_models import BaseSimulationData, LineGeometry
+from dfastbe.plotting import Plot
 
 matplotlib.use('Agg')
 
@@ -86,6 +89,19 @@ def test_bank_lines():
     reference = test_r_dir / "reference/figures/1_bankline-detection.png"
     assert fig_1.exists()
     assert compare_images(str(fig_1), str(reference), 25) is None
+
+
+def test_axis_labels_keep_default_size_after_geopandas_plot():
+    """geopandas labels the axes with a small font, which must not be kept."""
+    plot = Plot(MagicMock(spec=PlotProperties))
+    gpd.GeoSeries([LineString([(0, 0), (1, 1)])]).plot(ax=plot.ax)
+
+    plot.set_axes_properties("x [m]", "y [m]", True, "title")
+
+    expected = FontProperties(size=plt.rcParams["axes.labelsize"]).get_size_in_points()
+    assert plot.ax.xaxis.label.get_size() == expected
+    assert plot.ax.yaxis.label.get_size() == expected
+    plt.close(plot.fig)
 
 
 class TestBankLines:
