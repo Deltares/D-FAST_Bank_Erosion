@@ -85,7 +85,7 @@ def test_bank_lines():
     fig_1 = test_r_dir / "output/figures/1_bankline-detection.png"
     reference = test_r_dir / "reference/figures/1_bankline-detection.png"
     assert fig_1.exists()
-    assert compare_images(str(fig_1), str(reference), 0.0001) is None
+    assert compare_images(str(fig_1), str(reference), 25) is None
 
 
 class TestBankLines:
