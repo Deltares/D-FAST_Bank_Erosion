@@ -368,8 +368,11 @@ class Plot:
             y_label (str): Label for the vertical axes.
             title_txt (str): Title for the plot.
         """
-        self.ax.set_xlabel(x_label)
-        self.ax.set_ylabel(y_label)
+        # Pass the size explicitly: geopandas may have already labelled the axes
+        # with a smaller font, which set_xlabel/set_ylabel would otherwise keep.
+        label_size = plt.rcParams["axes.labelsize"]
+        self.ax.set_xlabel(x_label, fontsize=label_size)
+        self.ax.set_ylabel(y_label, fontsize=label_size)
         self.ax.grid(grid)
         self.ax.set_title(title_txt)
         if handles and labels:
