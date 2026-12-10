@@ -20,12 +20,12 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
 
       - name: Deploy PR documentation
-        uses: Deltares-research/github-actions/actions/mkdocs-deploy@c5bfdd34feddb4a679509af4ae51035e52416da8 # mkdocs-deploy/v1
+        uses: Deltares-research/github-actions/actions/mkdocs-deploy@b567fe422d71188ff0bf1886210f6f26416dc115 # mkdocs-deploy/v1
         with:
           python-version: '3.11'
           package-manager: poetry
@@ -41,12 +41,12 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
 
       - name: Deploy main documentation
-        uses: Deltares-research/github-actions/actions/mkdocs-deploy@c5bfdd34feddb4a679509af4ae51035e52416da8 # mkdocs-deploy/v1
+        uses: Deltares-research/github-actions/actions/mkdocs-deploy@b567fe422d71188ff0bf1886210f6f26416dc115 # mkdocs-deploy/v1
         with:
           python-version: '3.11'
           package-manager: poetry
@@ -63,12 +63,12 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
 
       - name: Deploy release documentation
-        uses: Deltares-research/github-actions/actions/mkdocs-deploy@c5bfdd34feddb4a679509af4ae51035e52416da8 # mkdocs-deploy/v1
+        uses: Deltares-research/github-actions/actions/mkdocs-deploy@b567fe422d71188ff0bf1886210f6f26416dc115 # mkdocs-deploy/v1
         with:
           python-version: '3.11'
           package-manager: poetry
