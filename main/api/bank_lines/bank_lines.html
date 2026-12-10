@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3283,10 +3283,10 @@
 <span class="normal">388</span>
 <span class="normal">389</span>
 <span class="normal">390</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">BankLines</span><span class="p">(</span><span class="n">BaseCalculator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank line detection class.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Bank line detection class."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">,</span> <span class="n">gui</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Bank line initializer.</span>
+<span class="w">        </span><span class="sd">"""Bank line initializer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            config_file : configparser.ConfigParser</span>
@@ -3297,17 +3297,17 @@
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines = BankLines(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">            N...e</span>
 <span class="sd">            &gt;&gt;&gt; isinstance(bank_lines, BankLines)</span>
 <span class="sd">            True</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config_file</span><span class="p">,</span> <span class="n">gui</span><span class="p">)</span>
         <span class="c1"># the root_dir is used to get the FigureDir in the `_get_plotting_flags`</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">&quot;banklines&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">"banklines"</span><span class="p">)</span>
 
         <span class="c1"># set plotting flags</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">plot_flags</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_plotting_flags</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span><span class="p">)</span>
@@ -3321,7 +3321,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">max_river_width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;int: Maximum river width in meters.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""int: Maximum river width in meters."""</span>
         <span class="k">return</span> <span class="n">MAX_RIVER_WIDTH</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_plotter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BankLinesPlotter</span><span class="p">:</span>
@@ -3331,7 +3331,7 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run the bank line detection analysis for a specified configuration.</span>
+<span class="w">        </span><span class="sd">"""Run the bank line detection analysis for a specified configuration.</span>
 
 <span class="sd">        This method performs bank line detection using the provided configuration file.</span>
 <span class="sd">        It generates shapefiles that can be opened with GeoPandas or QGIS, and also</span>
@@ -3340,9 +3340,9 @@
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; import matplotlib</span>
-<span class="sd">            &gt;&gt;&gt; matplotlib.use(&#39;Agg&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; matplotlib.use('Agg')</span>
 <span class="sd">            &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines = BankLines(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">            N...e</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines.detect()</span>
@@ -3352,23 +3352,23 @@
 
 <span class="sd">            ```</span>
 <span class="sd">            In the BankDir directory specified in the .cfg, the following files are created:</span>
-<span class="sd">            - &quot;raw_detected_bankline_fragments.shp&quot;</span>
-<span class="sd">            - &quot;bank_areas.shp&quot;</span>
-<span class="sd">            - &quot;bankline_fragments_per_bank_area.shp&quot;</span>
-<span class="sd">            - &quot;bankfile.shp&quot;</span>
+<span class="sd">            - "raw_detected_bankline_fragments.shp"</span>
+<span class="sd">            - "bank_areas.shp"</span>
+<span class="sd">            - "bankline_fragments_per_bank_area.shp"</span>
+<span class="sd">            - "bankfile.shp"</span>
 <span class="sd">            In the FigureDir directory specified in the .cfg, the following files are created:</span>
-<span class="sd">            - &quot;1_banklinedetection.png&quot;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- start analysis --&quot;</span><span class="p">)</span>
+<span class="sd">            - "1_banklinedetection.png"</span>
+<span class="sd">        """</span>
+        <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- start analysis --"</span><span class="p">)</span>
 
         <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span>
-            <span class="s2">&quot;header_banklines&quot;</span><span class="p">,</span>
+            <span class="s2">"header_banklines"</span><span class="p">,</span>
             <span class="n">data</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
-                <span class="s2">&quot;location&quot;</span><span class="p">:</span> <span class="s2">&quot;https://github.com/Deltares/D-FAST_Bank_Erosion&quot;</span><span class="p">,</span>
+                <span class="s2">"version"</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
+                <span class="s2">"location"</span><span class="p">:</span> <span class="s2">"https://github.com/Deltares/D-FAST_Bank_Erosion"</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
 
         <span class="c1"># clip the chainage path to the range of chainages of interest</span>
         <span class="n">river_center_line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">river_data</span><span class="o">.</span><span class="n">river_center_line</span>
@@ -3383,35 +3383,35 @@
                 <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">search_lines</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">ib</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">),</span> <span class="n">center_line_arr</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
             <span class="p">)</span>
 
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;identify_banklines&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"identify_banklines"</span><span class="p">)</span>
         <span class="n">banklines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_bank_lines</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">simulation_data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">critical_water_depth</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span>
         <span class="p">)</span>
 
         <span class="c1"># clip the set of detected bank lines to the bank areas</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;simplify_banklines&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"simplify_banklines"</span><span class="p">)</span>
         <span class="n">bank</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">masked_bank_lines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">ib</span><span class="p">,</span> <span class="n">bank_area</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bank_areas</span><span class="p">):</span>
-            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;bank_lines&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;ib&quot;</span><span class="p">:</span> <span class="n">ib</span> <span class="o">+</span> <span class="mi">1</span><span class="p">})</span>
+            <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"bank_lines"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"ib"</span><span class="p">:</span> <span class="n">ib</span> <span class="o">+</span> <span class="mi">1</span><span class="p">})</span>
             <span class="n">masked_bank_line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">banklines</span><span class="p">,</span> <span class="n">bank_area</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">masked_bank_line</span><span class="o">.</span><span class="n">is_empty</span><span class="p">:</span>
                 <span class="n">masked_bank_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">masked_bank_line</span><span class="p">)</span>
                 <span class="n">bank</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sort_connect_bank_lines</span><span class="p">(</span><span class="n">masked_bank_line</span><span class="p">,</span> <span class="n">river_center_line_values</span><span class="p">,</span> <span class="n">to_right</span><span class="p">[</span><span class="n">ib</span><span class="p">]))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;bank&quot;</span><span class="p">:</span> <span class="n">bank</span><span class="p">,</span>
-            <span class="s2">&quot;banklines&quot;</span><span class="p">:</span> <span class="n">banklines</span><span class="p">,</span>
-            <span class="s2">&quot;masked_bank_lines&quot;</span><span class="p">:</span> <span class="n">masked_bank_lines</span><span class="p">,</span>
-            <span class="s2">&quot;bank_areas&quot;</span><span class="p">:</span> <span class="n">bank_areas</span><span class="p">,</span>
+            <span class="s2">"bank"</span><span class="p">:</span> <span class="n">bank</span><span class="p">,</span>
+            <span class="s2">"banklines"</span><span class="p">:</span> <span class="n">banklines</span><span class="p">,</span>
+            <span class="s2">"masked_bank_lines"</span><span class="p">:</span> <span class="n">masked_bank_lines</span><span class="p">,</span>
+            <span class="s2">"bank_areas"</span><span class="p">:</span> <span class="n">bank_areas</span><span class="p">,</span>
         <span class="p">}</span>
 
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;end_banklines&quot;</span><span class="p">)</span>
-        <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- stop analysis --&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"end_banklines"</span><span class="p">)</span>
+        <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- stop analysis --"</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">mask</span><span class="p">(</span><span class="n">banklines</span><span class="p">:</span> <span class="n">GeoSeries</span><span class="p">,</span> <span class="n">bank_area</span><span class="p">:</span> <span class="n">Polygon</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiLineString</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clip the bank line segments to the area of interest.</span>
 
 <span class="sd">        Args:</span>
@@ -3426,7 +3426,7 @@
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">            N...e</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines = BankLines(config_file)</span>
@@ -3440,7 +3440,7 @@
 <span class="sd">            &lt;MULTILINESTRING ((207830.389 392063.658, 2078...&gt;</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># intersection returns one MultiLineString object</span>
         <span class="n">masked_bank_lines</span> <span class="o">=</span> <span class="n">banklines</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">bank_area</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
@@ -3450,28 +3450,28 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">plot_flags</span><span class="o">.</span><span class="n">plot_data</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">search_lines</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank&quot;</span><span class="p">],</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank_areas&quot;</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank"</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank_areas"</span><span class="p">],</span>
             <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save results to files.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Save results to files."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No results to save. Run the detect method first.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No results to save. Run the detect method first."</span><span class="p">)</span>
 
-        <span class="n">bank_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">&quot;General&quot;</span><span class="p">,</span> <span class="s2">&quot;BankFile&quot;</span><span class="p">,</span> <span class="s2">&quot;bankfile&quot;</span><span class="p">)</span>
-        <span class="n">bank_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bank_name</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;save_banklines&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">bank_file</span><span class="p">})</span>
-        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">bank_file</span><span class="p">)</span>
+        <span class="n">bank_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">"General"</span><span class="p">,</span> <span class="s2">"BankFile"</span><span class="p">,</span> <span class="s2">"bankfile"</span><span class="p">)</span>
+        <span class="n">bank_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bank_name</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"save_banklines"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">bank_file</span><span class="p">})</span>
+        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">bank_file</span><span class="p">)</span>
 
-        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;masked_bank_lines&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BANKLINE_FRAGMENTS_PER_BANK_AREA_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"masked_bank_lines"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BANKLINE_FRAGMENTS_PER_BANK_AREA_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;banklines&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">RAW_DETECTED_BANKLINE_FRAGMENTS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"banklines"</span><span class="p">]</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">RAW_DETECTED_BANKLINE_FRAGMENTS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
-        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank_areas&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BANK_AREAS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank_areas"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BANK_AREAS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
@@ -3480,7 +3480,7 @@
         <span class="n">critical_water_depth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Detect all possible bank line segments based on simulation data.</span>
+<span class="w">        </span><span class="sd">"""Detect all possible bank line segments based on simulation data.</span>
 
 <span class="sd">        Use a critical water depth critical_water_depth as a water depth threshold for dry/wet boundary.</span>
 
@@ -3496,7 +3496,7 @@
 
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">            N...e</span>
 <span class="sd">            &gt;&gt;&gt; simulation_data, critical_water_depth = river_data.simulation_data()</span>
@@ -3507,7 +3507,7 @@
 <span class="sd">            dtype: geometry</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">h_node</span> <span class="o">=</span> <span class="n">BankLines</span><span class="o">.</span><span class="n">_calculate_water_depth</span><span class="p">(</span><span class="n">simulation_data</span><span class="p">)</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="o">.</span><span class="n">_generate_bank_lines</span><span class="p">(</span>
             <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h_node</span><span class="p">,</span> <span class="n">critical_water_depth</span>
@@ -3521,14 +3521,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_water_depth</span><span class="p">(</span>
         <span class="n">simulation_data</span><span class="p">:</span> <span class="n">BaseSimulationData</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the water depth at each node in the simulation data.</span>
+<span class="w">        </span><span class="sd">"""Calculate the water depth at each node in the simulation data.</span>
 
 <span class="sd">        This method computes the water depth for each node by considering the</span>
 <span class="sd">        water levels at the faces and the bed elevation values at the nodes.</span>
 <span class="sd">        There are two cases to consider:</span>
-<span class="sd">           (1) the water levels at the &quot;dry&quot; faces are equal to the bed level</span>
+<span class="sd">           (1) the water levels at the "dry" faces are equal to the bed level</span>
 <span class="sd">               at the faces (Delft3D-FLOW, WAQUA, D-Flow FM before June 2023)</span>
-<span class="sd">           (2) the water levels at the &quot;dry&quot; faces are undefined (D-Flow FM</span>
+<span class="sd">           (2) the water levels at the "dry" faces are undefined (D-Flow FM</span>
 <span class="sd">               after June 2023)</span>
 
 <span class="sd">        Args:</span>
@@ -3539,12 +3539,12 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray:</span>
 <span class="sd">                An array representing the water depth at each node.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">face_node</span> <span class="o">=</span> <span class="n">simulation_data</span><span class="o">.</span><span class="n">face_node</span>
         <span class="n">max_num_nodes</span> <span class="o">=</span> <span class="n">face_node</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">num_nodes_total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">simulation_data</span><span class="o">.</span><span class="n">x_node</span><span class="p">)</span>
 
-        <span class="c1"># mask all nodes that shouldn&#39;t be used to compute the water level at the nodes.</span>
+        <span class="c1"># mask all nodes that shouldn't be used to compute the water level at the nodes.</span>
         <span class="c1"># start with all unused entries in the face node connectivity</span>
         <span class="c1"># mask all node indices if the water level at the face is undefined (dry)</span>
         <span class="n">mask</span> <span class="o">=</span> <span class="n">face_node</span><span class="o">.</span><span class="n">mask</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -3579,7 +3579,7 @@
         <span class="n">h_node</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
         <span class="n">critical_water_depth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">LineString</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Detect bank lines based on wet/dry nodes.</span>
+<span class="w">        </span><span class="sd">"""Detect bank lines based on wet/dry nodes.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            simulation_data (BaseSimulationData):</span>
@@ -3592,7 +3592,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            List[LineString or MultiLineString]:</span>
 <span class="sd">                List of detected bank lines.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">num_faces</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">simulation_data</span><span class="o">.</span><span class="n">face_node</span><span class="p">)</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -3631,17 +3631,17 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_progress_bar</span><span class="p">(</span><span class="n">current</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Print progress bar.</span>
+<span class="w">        </span><span class="sd">"""Print progress bar.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            current (int): Current iteration.</span>
 <span class="sd">            total (int): Total iterations.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">current</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">percent</span> <span class="o">=</span> <span class="p">(</span><span class="n">current</span> <span class="o">/</span> <span class="n">total</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Progress: </span><span class="si">{</span><span class="n">percent</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% (</span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\r</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Progress: </span><span class="si">{</span><span class="n">percent</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% (</span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"</span><span class="se">\r</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">current</span> <span class="o">==</span> <span class="n">total</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Progress: 100.00% (100%)&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Progress: 100.00% (100%)"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -3741,7 +3741,7 @@ Flag indicating whether this routine is called from the GUI.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>  <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="n">N</span><span class="o">...</span><span class="n">e</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bank_lines</span><span class="p">,</span> <span class="n">BankLines</span><span class="p">)</span>
@@ -3783,7 +3783,7 @@ Flag indicating whether this routine is called from the GUI.</p>
 <span class="normal">64</span>
 <span class="normal">65</span>
 <span class="normal">66</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">,</span> <span class="n">gui</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank line initializer.</span>
+<span class="w">    </span><span class="sd">"""Bank line initializer.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        config_file : configparser.ConfigParser</span>
@@ -3794,17 +3794,17 @@ Flag indicating whether this routine is called from the GUI.</p>
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
 <span class="sd">        &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">        &gt;&gt;&gt; bank_lines = BankLines(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">        N...e</span>
 <span class="sd">        &gt;&gt;&gt; isinstance(bank_lines, BankLines)</span>
 <span class="sd">        True</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config_file</span><span class="p">,</span> <span class="n">gui</span><span class="p">)</span>
     <span class="c1"># the root_dir is used to get the FigureDir in the `_get_plotting_flags`</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">&quot;banklines&quot;</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_output_dir</span><span class="p">(</span><span class="s2">"banklines"</span><span class="p">)</span>
 
     <span class="c1"># set plotting flags</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">plot_flags</span> <span class="o">=</span> <span class="n">config_file</span><span class="o">.</span><span class="n">get_plotting_flags</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span><span class="p">)</span>
@@ -3840,9 +3840,9 @@ creates a plot of the detected bank lines along with the simulation data.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <p><div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;Agg&#39;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">'Agg'</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>  <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="n">N</span><span class="o">...</span><span class="n">e</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines</span><span class="o">.</span><span class="n">detect</span><span class="p">()</span>
@@ -3938,7 +3938,7 @@ In the FigureDir directory specified in the .cfg, the following files are create
 <span class="normal">154</span>
 <span class="normal">155</span>
 <span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the bank line detection analysis for a specified configuration.</span>
+<span class="w">    </span><span class="sd">"""Run the bank line detection analysis for a specified configuration.</span>
 
 <span class="sd">    This method performs bank line detection using the provided configuration file.</span>
 <span class="sd">    It generates shapefiles that can be opened with GeoPandas or QGIS, and also</span>
@@ -3947,9 +3947,9 @@ In the FigureDir directory specified in the .cfg, the following files are create
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
 <span class="sd">        &gt;&gt;&gt; import matplotlib</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.use(&#39;Agg&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.use('Agg')</span>
 <span class="sd">        &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">        &gt;&gt;&gt; bank_lines = BankLines(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">        N...e</span>
 <span class="sd">        &gt;&gt;&gt; bank_lines.detect()</span>
@@ -3959,23 +3959,23 @@ In the FigureDir directory specified in the .cfg, the following files are create
 
 <span class="sd">        ```</span>
 <span class="sd">        In the BankDir directory specified in the .cfg, the following files are created:</span>
-<span class="sd">        - &quot;raw_detected_bankline_fragments.shp&quot;</span>
-<span class="sd">        - &quot;bank_areas.shp&quot;</span>
-<span class="sd">        - &quot;bankline_fragments_per_bank_area.shp&quot;</span>
-<span class="sd">        - &quot;bankfile.shp&quot;</span>
+<span class="sd">        - "raw_detected_bankline_fragments.shp"</span>
+<span class="sd">        - "bank_areas.shp"</span>
+<span class="sd">        - "bankline_fragments_per_bank_area.shp"</span>
+<span class="sd">        - "bankfile.shp"</span>
 <span class="sd">        In the FigureDir directory specified in the .cfg, the following files are created:</span>
-<span class="sd">        - &quot;1_banklinedetection.png&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- start analysis --&quot;</span><span class="p">)</span>
+<span class="sd">        - "1_banklinedetection.png"</span>
+<span class="sd">    """</span>
+    <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- start analysis --"</span><span class="p">)</span>
 
     <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span>
-        <span class="s2">&quot;header_banklines&quot;</span><span class="p">,</span>
+        <span class="s2">"header_banklines"</span><span class="p">,</span>
         <span class="n">data</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
-            <span class="s2">&quot;location&quot;</span><span class="p">:</span> <span class="s2">&quot;https://github.com/Deltares/D-FAST_Bank_Erosion&quot;</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
+            <span class="s2">"location"</span><span class="p">:</span> <span class="s2">"https://github.com/Deltares/D-FAST_Bank_Erosion"</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">)</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
 
     <span class="c1"># clip the chainage path to the range of chainages of interest</span>
     <span class="n">river_center_line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">river_data</span><span class="o">.</span><span class="n">river_center_line</span>
@@ -3990,31 +3990,31 @@ In the FigureDir directory specified in the .cfg, the following files are create
             <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">search_lines</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">ib</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">),</span> <span class="n">center_line_arr</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
         <span class="p">)</span>
 
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;identify_banklines&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"identify_banklines"</span><span class="p">)</span>
     <span class="n">banklines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect_bank_lines</span><span class="p">(</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">simulation_data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">critical_water_depth</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span>
     <span class="p">)</span>
 
     <span class="c1"># clip the set of detected bank lines to the bank areas</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;simplify_banklines&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"simplify_banklines"</span><span class="p">)</span>
     <span class="n">bank</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">masked_bank_lines</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">ib</span><span class="p">,</span> <span class="n">bank_area</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bank_areas</span><span class="p">):</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;bank_lines&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;ib&quot;</span><span class="p">:</span> <span class="n">ib</span> <span class="o">+</span> <span class="mi">1</span><span class="p">})</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"bank_lines"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"ib"</span><span class="p">:</span> <span class="n">ib</span> <span class="o">+</span> <span class="mi">1</span><span class="p">})</span>
         <span class="n">masked_bank_line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">banklines</span><span class="p">,</span> <span class="n">bank_area</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">masked_bank_line</span><span class="o">.</span><span class="n">is_empty</span><span class="p">:</span>
             <span class="n">masked_bank_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">masked_bank_line</span><span class="p">)</span>
             <span class="n">bank</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sort_connect_bank_lines</span><span class="p">(</span><span class="n">masked_bank_line</span><span class="p">,</span> <span class="n">river_center_line_values</span><span class="p">,</span> <span class="n">to_right</span><span class="p">[</span><span class="n">ib</span><span class="p">]))</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;bank&quot;</span><span class="p">:</span> <span class="n">bank</span><span class="p">,</span>
-        <span class="s2">&quot;banklines&quot;</span><span class="p">:</span> <span class="n">banklines</span><span class="p">,</span>
-        <span class="s2">&quot;masked_bank_lines&quot;</span><span class="p">:</span> <span class="n">masked_bank_lines</span><span class="p">,</span>
-        <span class="s2">&quot;bank_areas&quot;</span><span class="p">:</span> <span class="n">bank_areas</span><span class="p">,</span>
+        <span class="s2">"bank"</span><span class="p">:</span> <span class="n">bank</span><span class="p">,</span>
+        <span class="s2">"banklines"</span><span class="p">:</span> <span class="n">banklines</span><span class="p">,</span>
+        <span class="s2">"masked_bank_lines"</span><span class="p">:</span> <span class="n">masked_bank_lines</span><span class="p">,</span>
+        <span class="s2">"bank_areas"</span><span class="p">:</span> <span class="n">bank_areas</span><span class="p">,</span>
     <span class="p">}</span>
 
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;end_banklines&quot;</span><span class="p">)</span>
-    <span class="n">timed_logger</span><span class="p">(</span><span class="s2">&quot;-- stop analysis --&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"end_banklines"</span><span class="p">)</span>
+    <span class="n">timed_logger</span><span class="p">(</span><span class="s2">"-- stop analysis --"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4112,7 +4112,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 
 
 <p><span class="doc-section-title">Examples:</span></p>
-    <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+    <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">river_data</span> <span class="o">=</span> <span class="n">BankLinesRiverData</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>  <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="n">N</span><span class="o">...</span><span class="n">e</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">simulation_data</span><span class="p">,</span> <span class="n">critical_water_depth</span> <span class="o">=</span> <span class="n">river_data</span><span class="o">.</span><span class="n">simulation_data</span><span class="p">()</span>
@@ -4172,7 +4172,7 @@ The collection of all detected bank segments in the remaining model area.</p>
     <span class="n">critical_water_depth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">config_file</span><span class="p">:</span> <span class="n">ConfigFile</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect all possible bank line segments based on simulation data.</span>
+<span class="w">    </span><span class="sd">"""Detect all possible bank line segments based on simulation data.</span>
 
 <span class="sd">    Use a critical water depth critical_water_depth as a water depth threshold for dry/wet boundary.</span>
 
@@ -4188,7 +4188,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
-<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">        &gt;&gt;&gt; river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">        N...e</span>
 <span class="sd">        &gt;&gt;&gt; simulation_data, critical_water_depth = river_data.simulation_data()</span>
@@ -4199,7 +4199,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">        dtype: geometry</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">h_node</span> <span class="o">=</span> <span class="n">BankLines</span><span class="o">.</span><span class="n">_calculate_water_depth</span><span class="p">(</span><span class="n">simulation_data</span><span class="p">)</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="o">.</span><span class="n">_generate_bank_lines</span><span class="p">(</span>
         <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h_node</span><span class="p">,</span> <span class="n">critical_water_depth</span>
@@ -4304,7 +4304,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">river_data</span> <span class="o">=</span> <span class="n">BankLinesRiverData</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>  <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="n">N</span><span class="o">...</span><span class="n">e</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
@@ -4357,7 +4357,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="normal">192</span>
 <span class="normal">193</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@staticmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">mask</span><span class="p">(</span><span class="n">banklines</span><span class="p">:</span> <span class="n">GeoSeries</span><span class="p">,</span> <span class="n">bank_area</span><span class="p">:</span> <span class="n">Polygon</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiLineString</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Clip the bank line segments to the area of interest.</span>
 
 <span class="sd">    Args:</span>
@@ -4372,7 +4372,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
 <span class="sd">        &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">        &gt;&gt;&gt; river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">        N...e</span>
 <span class="sd">        &gt;&gt;&gt; bank_lines = BankLines(config_file)</span>
@@ -4386,7 +4386,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">        &lt;MULTILINESTRING ((207830.389 392063.658, 2078...&gt;</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># intersection returns one MultiLineString object</span>
     <span class="n">masked_bank_lines</span> <span class="o">=</span> <span class="n">banklines</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">bank_area</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
@@ -4431,23 +4431,23 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="normal">219</span>
 <span class="normal">220</span>
 <span class="normal">221</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Save results to files.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Save results to files."""</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No results to save. Run the detect method first.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No results to save. Run the detect method first."</span><span class="p">)</span>
 
-    <span class="n">bank_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">&quot;General&quot;</span><span class="p">,</span> <span class="s2">&quot;BankFile&quot;</span><span class="p">,</span> <span class="s2">&quot;bankfile&quot;</span><span class="p">)</span>
-    <span class="n">bank_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">bank_name</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;save_banklines&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">bank_file</span><span class="p">})</span>
-    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">bank_file</span><span class="p">)</span>
+    <span class="n">bank_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_str</span><span class="p">(</span><span class="s2">"General"</span><span class="p">,</span> <span class="s2">"BankFile"</span><span class="p">,</span> <span class="s2">"bankfile"</span><span class="p">)</span>
+    <span class="n">bank_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bank_name</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"save_banklines"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">bank_file</span><span class="p">})</span>
+    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">bank_file</span><span class="p">)</span>
 
-    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;masked_bank_lines&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BANKLINE_FRAGMENTS_PER_BANK_AREA_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"masked_bank_lines"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BANKLINE_FRAGMENTS_PER_BANK_AREA_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;banklines&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">RAW_DETECTED_BANKLINE_FRAGMENTS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"banklines"</span><span class="p">]</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">RAW_DETECTED_BANKLINE_FRAGMENTS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
-    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;bank_areas&quot;</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">BANK_AREAS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"bank_areas"</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bank_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BANK_AREAS_FILE</span><span class="si">}{</span><span class="n">EXTENSION</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4600,7 +4600,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">search_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SearchLines</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get search lines for bank lines.</span>
+<span class="w">        </span><span class="sd">"""Get search lines for bank lines.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            SearchLines:</span>
@@ -4609,7 +4609,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines_river_data = BankLinesRiverData(config_file)</span>
 <span class="sd">            No message found for read_chainage</span>
 <span class="sd">            No message found for clip_chainage</span>
@@ -4620,31 +4620,31 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">            2</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">search_lines</span> <span class="o">=</span> <span class="n">SearchLines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_search_lines</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">river_center_line</span><span class="p">)</span>
         <span class="n">search_lines</span><span class="o">.</span><span class="n">d_lines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_bank_search_distances</span><span class="p">(</span><span class="n">search_lines</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">search_lines</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_bank_lines_simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">BaseSimulationData</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;read simulation data and drying flooding threshold dh0</span>
+<span class="w">        </span><span class="sd">"""read simulation data and drying flooding threshold dh0</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple[BaseSimulationData, float]:</span>
 <span class="sd">                simulation data and critical water depth (h0).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">&quot;Detect&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;read_simdata&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
+<span class="sd">        """</span>
+        <span class="n">sim_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_sim_file</span><span class="p">(</span><span class="s2">"Detect"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"read_simdata"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="n">sim_file</span><span class="p">})</span>
         <span class="n">simulation_data</span> <span class="o">=</span> <span class="n">BaseSimulationData</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">sim_file</span><span class="p">)</span>
         <span class="c1"># increase critical water depth h0 by flooding threshold dh0</span>
         <span class="c1"># get critical water depth used for defining bank line (default = 0.0 m)</span>
         <span class="n">critical_water_depth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config_file</span><span class="o">.</span><span class="n">get_float</span><span class="p">(</span>
-            <span class="s2">&quot;Detect&quot;</span><span class="p">,</span> <span class="s2">&quot;WaterDepth&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span>
+            <span class="s2">"Detect"</span><span class="p">,</span> <span class="s2">"WaterDepth"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span>
         <span class="p">)</span>
         <span class="n">h0</span> <span class="o">=</span> <span class="n">critical_water_depth</span> <span class="o">+</span> <span class="n">simulation_data</span><span class="o">.</span><span class="n">dry_wet_threshold</span>
         <span class="k">return</span> <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">BaseSimulationData</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get simulation data and critical water depth and clip to river center line.</span>
+<span class="w">        </span><span class="sd">"""Get simulation data and critical water depth and clip to river center line.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple[BaseSimulationData, float]:</span>
@@ -4653,7 +4653,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">        Examples:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">            &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">            &gt;&gt;&gt; bank_lines_river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">            N...e</span>
 <span class="sd">            &gt;&gt;&gt; simulation_data, h0 = bank_lines_river_data.simulation_data()</span>
@@ -4662,10 +4662,10 @@ The collection of all detected bank segments in the remaining model area.</p>
 <span class="sd">            0.1</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_bank_lines_simulation_data</span><span class="p">()</span>
         <span class="c1"># clip simulation data to boundaries ...</span>
-        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;clip_data&quot;</span><span class="p">)</span>
+        <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"clip_data"</span><span class="p">)</span>
         <span class="n">simulation_data</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">river_center_line</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_lines</span><span class="o">.</span><span class="n">max_distance</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span>
@@ -4726,7 +4726,7 @@ The collection of all detected bank segments in the remaining model area.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines_river_data</span> <span class="o">=</span> <span class="n">BankLinesRiverData</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
 <span class="n">No</span> <span class="n">message</span> <span class="n">found</span> <span class="k">for</span> <span class="n">read_chainage</span>
 <span class="n">No</span> <span class="n">message</span> <span class="n">found</span> <span class="k">for</span> <span class="n">clip_chainage</span>
@@ -4782,7 +4782,7 @@ simulation data and critical water depth (h0).</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.io.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigFile</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;tests/data/bank_lines/meuse_manual.cfg&quot;</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"tests/data/bank_lines/meuse_manual.cfg"</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">bank_lines_river_data</span> <span class="o">=</span> <span class="n">BankLinesRiverData</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>  <span class="c1"># doctest: +ELLIPSIS</span>
 <span class="n">N</span><span class="o">...</span><span class="n">e</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span> <span class="o">=</span> <span class="n">bank_lines_river_data</span><span class="o">.</span><span class="n">simulation_data</span><span class="p">()</span>
@@ -4819,7 +4819,7 @@ simulation data and critical water depth (h0).</p>
 <span class="normal">231</span>
 <span class="normal">232</span>
 <span class="normal">233</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">BaseSimulationData</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get simulation data and critical water depth and clip to river center line.</span>
+<span class="w">    </span><span class="sd">"""Get simulation data and critical water depth and clip to river center line.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Tuple[BaseSimulationData, float]:</span>
@@ -4828,7 +4828,7 @@ simulation data and critical water depth (h0).</p>
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
 <span class="sd">        &gt;&gt;&gt; from dfastbe.io.config import ConfigFile</span>
-<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read(&quot;tests/data/bank_lines/meuse_manual.cfg&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; config_file = ConfigFile.read("tests/data/bank_lines/meuse_manual.cfg")</span>
 <span class="sd">        &gt;&gt;&gt; bank_lines_river_data = BankLinesRiverData(config_file)  # doctest: +ELLIPSIS</span>
 <span class="sd">        N...e</span>
 <span class="sd">        &gt;&gt;&gt; simulation_data, h0 = bank_lines_river_data.simulation_data()</span>
@@ -4837,10 +4837,10 @@ simulation data and critical water depth (h0).</p>
 <span class="sd">        0.1</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_bank_lines_simulation_data</span><span class="p">()</span>
     <span class="c1"># clip simulation data to boundaries ...</span>
-    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">&quot;clip_data&quot;</span><span class="p">)</span>
+    <span class="n">LogData</span><span class="p">()</span><span class="o">.</span><span class="n">log_text</span><span class="p">(</span><span class="s2">"clip_data"</span><span class="p">)</span>
     <span class="n">simulation_data</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">river_center_line</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_lines</span><span class="o">.</span><span class="n">max_distance</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">simulation_data</span><span class="p">,</span> <span class="n">h0</span>
@@ -5028,14 +5028,14 @@ simulation data and critical water depth (h0).</p>
 <span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">SearchLines</span><span class="p">:</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">LineString</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">LineGeometry</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Search lines initialization.</span>
+<span class="w">        </span><span class="sd">"""Search lines initialization.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            lines (List[LineString]):</span>
 <span class="sd">                List of search lines.</span>
 <span class="sd">            mask (LineGeometry, optional):</span>
 <span class="sd">                Center line for masking the search lines. Defaults to None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">lines</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">max_distance</span> <span class="o">=</span> <span class="kc">None</span>
@@ -5046,10 +5046,10 @@ simulation data and critical water depth (h0).</p>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">d_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;_d_lines&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_d_lines"</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d_lines</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The d_lines property has not been set yet.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The d_lines property has not been set yet."</span><span class="p">)</span>
 
     <span class="nd">@d_lines</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">d_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]):</span>
@@ -5061,7 +5061,7 @@ simulation data and critical water depth (h0).</p>
         <span class="n">river_center_line</span><span class="p">:</span> <span class="n">LineString</span><span class="p">,</span>
         <span class="n">max_river_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MAX_RIVER_WIDTH</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">LineString</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clip the list of lines to the envelope of a certain size surrounding a reference line.</span>
 
 <span class="sd">        Args:</span>
@@ -5087,7 +5087,7 @@ simulation data and critical water depth (h0).</p>
 <span class="sd">            2.0</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">search_lines</span><span class="p">)</span>
         <span class="n">profile_buffer</span> <span class="o">=</span> <span class="n">river_center_line</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="n">max_river_width</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
@@ -5101,7 +5101,7 @@ simulation data and critical water depth (h0).</p>
             <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span> <span class="o">=</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">profile_buffer</span><span class="p">)</span>
 
             <span class="c1"># If the bank search line breaks into multiple parts, select the part closest to the reference line.</span>
-            <span class="k">if</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">&quot;MultiLineString&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">"MultiLineString"</span><span class="p">:</span>
                 <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span> <span class="o">=</span> <span class="n">SearchLines</span><span class="o">.</span><span class="n">_select_closest_part</span><span class="p">(</span>
                     <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">],</span> <span class="n">profile_simplified</span><span class="p">,</span> <span class="n">max_river_width</span>
                 <span class="p">)</span>
@@ -5123,7 +5123,7 @@ simulation data and critical water depth (h0).</p>
         <span class="n">reference_line</span><span class="p">:</span> <span class="n">LineString</span><span class="p">,</span>
         <span class="n">max_river_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LineString</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select the closest part of a MultiLineString to the reference line.</span>
+<span class="w">        </span><span class="sd">"""Select the closest part of a MultiLineString to the reference line.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            search_lines_segments (MultiLineString):</span>
@@ -5135,7 +5135,7 @@ simulation data and critical water depth (h0).</p>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            LineString: The closest part of the MultiLineString.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">closest_part</span> <span class="o">=</span> <span class="n">search_lines_segments</span><span class="o">.</span><span class="n">geoms</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">min_distance</span> <span class="o">=</span> <span class="n">max_river_width</span>
 
@@ -5149,7 +5149,7 @@ simulation data and critical water depth (h0).</p>
         <span class="k">return</span> <span class="n">closest_part</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_polygons</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Polygon</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Construct a series of polygons surrounding the bank search lines.</span>
 
 <span class="sd">        Returns:</span>
@@ -5166,7 +5166,7 @@ simulation data and critical water depth (h0).</p>
 <span class="sd">            2</span>
 
 <span class="sd">            ```</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bank_areas</span> <span class="o">=</span> <span class="p">[</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">distance</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_lines</span><span class="p">)</span>
@@ -5265,14 +5265,14 @@ simulation data and critical water depth (h0).</p>
 <span class="normal">27</span>
 <span class="normal">28</span>
 <span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">LineString</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="n">LineGeometry</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Search lines initialization.</span>
+<span class="w">    </span><span class="sd">"""Search lines initialization.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        lines (List[LineString]):</span>
 <span class="sd">            List of search lines.</span>
 <span class="sd">        mask (LineGeometry, optional):</span>
 <span class="sd">            Center line for masking the search lines. Defaults to None.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">lines</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">max_distance</span> <span class="o">=</span> <span class="kc">None</span>
@@ -5470,7 +5470,7 @@ Maximum distance away from river_profile.</p>
     <span class="n">river_center_line</span><span class="p">:</span> <span class="n">LineString</span><span class="p">,</span>
     <span class="n">max_river_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MAX_RIVER_WIDTH</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">LineString</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Clip the list of lines to the envelope of a certain size surrounding a reference line.</span>
 
 <span class="sd">    Args:</span>
@@ -5496,7 +5496,7 @@ Maximum distance away from river_profile.</p>
 <span class="sd">        2.0</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">search_lines</span><span class="p">)</span>
     <span class="n">profile_buffer</span> <span class="o">=</span> <span class="n">river_center_line</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="n">max_river_width</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
@@ -5510,7 +5510,7 @@ Maximum distance away from river_profile.</p>
         <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span> <span class="o">=</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">profile_buffer</span><span class="p">)</span>
 
         <span class="c1"># If the bank search line breaks into multiple parts, select the part closest to the reference line.</span>
-        <span class="k">if</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">&quot;MultiLineString&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">"MultiLineString"</span><span class="p">:</span>
             <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span> <span class="o">=</span> <span class="n">SearchLines</span><span class="o">.</span><span class="n">_select_closest_part</span><span class="p">(</span>
                 <span class="n">search_lines</span><span class="p">[</span><span class="n">ind</span><span class="p">],</span> <span class="n">profile_simplified</span><span class="p">,</span> <span class="n">max_river_width</span>
             <span class="p">)</span>
@@ -5603,7 +5603,7 @@ Maximum distance away from river_profile.</p>
 <span class="normal">156</span>
 <span class="normal">157</span>
 <span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_polygons</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Polygon</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Construct a series of polygons surrounding the bank search lines.</span>
 
 <span class="sd">    Returns:</span>
@@ -5620,7 +5620,7 @@ Maximum distance away from river_profile.</p>
 <span class="sd">        2</span>
 
 <span class="sd">        ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">bank_areas</span> <span class="o">=</span> <span class="p">[</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">distance</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_lines</span><span class="p">)</span>
@@ -5672,7 +5672,7 @@ Maximum distance away from river_profile.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dfastbe.bank_lines.bank_lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">BankLines</span>
 
 <span class="c1"># Load configuration file</span>
-<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;config.cfg&quot;</span><span class="p">)</span>
+<span class="n">config_file</span> <span class="o">=</span> <span class="n">ConfigFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"config.cfg"</span><span class="p">)</span>
 
 <span class="c1"># Initialize BankLines object</span>
 <span class="n">bank_lines</span> <span class="o">=</span> <span class="n">BankLines</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
@@ -5782,10 +5782,10 @@ Maximum distance away from river_profile.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

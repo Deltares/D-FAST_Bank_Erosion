@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2214,7 +2214,7 @@
 <p>All pytest test functions and classes in D-FAST Bank Erosion should include a clear and structured docstring describing the purpose and behavior of the test. The recommended format includes the following sections:</p>
 <h2 id="example-docstring-structure"><a class="toclink" href="#example-docstring-structure">Example Docstring Structure</a><a class="headerlink" href="#example-docstring-structure" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_my_functionality</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Brief description of what the test covers.</span>
 
 <span class="sd">    Args:</span>
@@ -2228,7 +2228,7 @@
 <span class="sd">    Asserts:</span>
 <span class="sd">        - Description of what is being asserted or validated in the test.</span>
 <span class="sd">        - Example: Asserts that the output matches the expected result.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Test code here</span>
     <span class="k">pass</span>
 </code></pre></div>
@@ -2247,7 +2247,7 @@
 <li>The binaries are being built in teamcity in the following directory
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="n">repo_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
-<span class="n">exe_path</span> <span class="o">=</span> <span class="n">repo_root</span> <span class="o">/</span> <span class="s2">&quot;dfastbe.dist/dfastbe.exe&quot;</span>
+<span class="n">exe_path</span> <span class="o">=</span> <span class="n">repo_root</span> <span class="o">/</span> <span class="s2">"dfastbe.dist/dfastbe.exe"</span>
 </code></pre></div></li>
 <li>Use the above path to trigger the binaries in any test.</li>
 <li>any test in the <code>tests/test_binaries</code> directory have to be marked with the following pytest marker.
@@ -2266,7 +2266,7 @@ trigger the tests. This is a work in progress.
 </code></pre></div>
 - While the unit tests pipeline uses the <code>binaries</code> pytest marker to not run the tests that uses the binaries.
 - So not marking any binary test with the <code>binaries</code> marker will break the unit tests pipeline.
-<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>--junitxml<span class="o">=</span><span class="s2">&quot;report.xml&quot;</span><span class="w"> </span>--cov<span class="o">=</span>%COVERAGE_LOC%<span class="w"> </span>--cov-report<span class="o">=</span>xml<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not binaries&quot;</span>
+<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>--junitxml<span class="o">=</span><span class="s2">"report.xml"</span><span class="w"> </span>--cov<span class="o">=</span>%COVERAGE_LOC%<span class="w"> </span>--cov-report<span class="o">=</span>xml<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not binaries"</span>
 </code></pre></div></p>
 
 
@@ -2363,10 +2363,10 @@ trigger the tests. This is a work in progress.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
