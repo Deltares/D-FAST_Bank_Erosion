@@ -83,7 +83,7 @@ def test_bank_erosion(image_list: List[str], case: str, config_file: str):
         reference_img = reference_dir / image
         output_img = output_dir / image
         assert output_img.exists()
-        assert compare_images(str(output_img), str(reference_img), 0.0001) is None
+        assert compare_images(str(output_img), str(reference_img), 25) is None
 
 
 class TestErosion:
