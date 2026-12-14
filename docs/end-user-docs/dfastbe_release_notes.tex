@@ -8,7 +8,7 @@
 \newcommand{\dhydrosuite}{\textrm{D-HYDRO~Suite}\xspace}
 \newcommand{\dflowfm}{\textrm{D-Flow~FM}\xspace}
 \newcommand{\sobek}{\textrm{SOBEK}\xspace}
-\newcommand{\dfbeversion}{3.1.0}
+\newcommand{\dfbeversion}{3.1.1}
 
 \hypersetup
 {
@@ -66,6 +66,44 @@ The following documentation is distributed with this release:
 \end{itemize}
 
 \chapter{Release summary}
+
+\section{Version 3.1.1}
+
+\subsection{Key changes summary}
+This is a maintenance release. It updates and hardens the software dependencies and the
+build toolchain. There are no changes to the analysis functionality or to the graphical
+user interface.
+
+The main user-relevant changes are:
+\begin{itemize}
+	\item Updated dependencies, including the D-FAST~IO library and the Nuitka build
+	      toolchain, and refreshed the dependency lock file.
+	\item Added automated dependency vulnerability scanning and applied security patches
+	      to the flagged dependencies.
+\end{itemize}
+
+The analysis results are unchanged with respect to \dfbe 3.1.0.
+
+\subsection{Known issues}
+
+The known issues are:
+
+\begin{itemize}
+	\item none
+\end{itemize}
+
+\subsection{Overview of the resolved issues}
+
+As this is a maintenance release, most changes are not relevant for the end user.
+The following changes since the release of version 3.1.0 are relevant for the end user:
+
+\begin{adjustbox}{left=-0.25cm}
+	\begin{tabular}{ l l }
+		issue & description / summary\\ \hline
+		\#213 & Add dependency vulnerability scanning and patch flagged dependencies \\
+		\#219 & Update bundled dependencies and refresh the lock file \\
+	\end{tabular}
+\end{adjustbox}
 
 \section{Version 3.1.0}
 
