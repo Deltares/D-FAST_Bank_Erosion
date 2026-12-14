@@ -30,7 +30,7 @@ jobs:
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
           ref: ${{ steps.rel.outputs.tag || github.ref }}
@@ -61,7 +61,7 @@ jobs:
           echo "\\def\\dfbeversion{$ver}" > version.tex
 
       - name: Build manuals
-        uses: Deltares-research/github-actions/actions/release/latex-manual@b145fdb7af62c9a3c204af3450c3aeb52f2754cf # v1.0.0
+        uses: Deltares-research/github-actions/actions/release/latex-manual@2362f622737db2d19ef48f8bc972a1cb268166b5 # v1.2.1
         with:
           python-version: '3.11'
           markdown-input-dir: ''
