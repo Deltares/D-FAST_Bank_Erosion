@@ -80,6 +80,8 @@ The main user-relevant changes are:
 	      toolchain, and refreshed the dependency lock file.
 	\item Added automated dependency vulnerability scanning and applied security patches
 	      to the flagged dependencies.
+	\item Fixed the axis labels in the bank line detection figure, which could be smaller than the
+	      other text, and made the bank erosion plots compatible with Matplotlib~3.11.
 \end{itemize}
 
 The analysis results are unchanged with respect to \dfbe 3.1.0.
@@ -89,7 +91,10 @@ The analysis results are unchanged with respect to \dfbe 3.1.0.
 The known issues are:
 
 \begin{itemize}
-	\item none
+	\item The number of ship waves entered in the graphical user interface is saved in the
+	      configuration file as \texttt{NWaves}, while the analysis reads \texttt{NWave}. The saved
+	      value is therefore ignored and the default of 5 is used. As a workaround, rename the
+	      keyword to \texttt{NWave} in the configuration file.
 \end{itemize}
 
 \subsection{Overview of the resolved issues}
@@ -102,6 +107,8 @@ The following changes since the release of version 3.1.0 are relevant for the en
 		issue & description / summary\\ \hline
 		\#213 & Add dependency vulnerability scanning and patch flagged dependencies \\
 		\#219 & Update bundled dependencies and refresh the lock file \\
+		\#221 & Make the bank erosion plots compatible with Matplotlib 3.11 \\
+		\#222 & Fix the small axis labels in the bank line detection figure \\
 	\end{tabular}
 \end{adjustbox}
 
