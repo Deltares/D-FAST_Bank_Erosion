@@ -13,7 +13,9 @@ on:
 jobs:
   build-manuals:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    # Pinned to 24.04 (not ubuntu-latest): the 26.x image ships a TeX Live whose caption/koma-script
+    # pairing breaks the Deltares document classes (tocbasic "caption-code-by-class-deactivated" fatal).
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -61,7 +63,7 @@ jobs:
           echo "\\def\\dfbeversion{$ver}" > version.tex
 
       - name: Build manuals
-        uses: Deltares-research/github-actions/actions/release/latex-manual@b145fdb7af62c9a3c204af3450c3aeb52f2754cf # v1.0.0
+        uses: Deltares-research/github-actions/actions/release/latex-manual@2362f622737db2d19ef48f8bc972a1cb268166b5 # v1.0.2
         with:
           python-version: '3.11'
           markdown-input-dir: ''
