@@ -11,7 +11,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
 
@@ -28,6 +28,6 @@ jobs:
       - name: Test with pytest
         run: poetry run pytest --cov --cov=src/dfastbe --cov-report term-missing -m "not binaries"
 
-      - uses: codecov/codecov-action@671740ac38dd9b0130fbe1cec585b89eea48d3de
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
         env:
           CODECOV_TOKEN: ${{secrets.CODECOV_TOKEN}}
